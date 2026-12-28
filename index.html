@@ -1,401 +1,2129 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7b8d1">
-<title>Operação: presente perfeito 🎀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="SmartPredict, da Predicta: manutenção preditiva industrial com Inteligência Artificial embarcada, telemetria de temperatura, vibração, pressão e umidade e alertas em tempo real.">
+<title>Predicta | SmartPredict — Inteligência Artificial para manutenção preditiva</title>
+<meta name="theme-color" content="#061018">
+<meta property="og:title" content="Predicta | SmartPredict e Modelos 3D">
+<meta property="og:description" content="Monitoramento industrial com Inteligência Artificial na borda para modelar o comportamento operacional, detectar anomalias e evitar paradas não planejadas.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{--bg:#fff5f9;--card:#ffffffd9;--solid:#fff;--text:#5b2c43;--muted:#8d5f75;--title:#a92f69;--hot:#d42c7d;--line:#f4c6da;--soft:#ffe3ef;--glow:#ff69ad40;--a:#ffc2dc;--b:#e2ccff;--c:#ffdccb}
-[data-theme=dark]{--bg:#150817;--card:#2a1230d9;--solid:#2a1230;--text:#ffe6f2;--muted:#d4a5c0;--title:#ff9bcb;--hot:#e0348a;--line:#5d2c56;--soft:#43204a;--glow:#ff4fa666;--a:#7a1f58;--b:#48247d;--c:#702c4c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.wrap{width:min(1140px,92%);margin:auto}
-.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;width:48vw;height:48vw;border-radius:50%;filter:blur(80px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
-.aurora i:nth-child(1){background:var(--a);left:-12%;top:-10%}
-.aurora i:nth-child(2){background:var(--b);right:-14%;top:22%;animation-delay:-5s}
-.aurora i:nth-child(3){background:var(--c);left:22%;bottom:-24%;animation-delay:-9s}
-@keyframes drift{to{transform:translate(7vw,6vh) scale(1.15)}}
-#progress{position:fixed;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#ff5fa8,#b277ff,#ffb35f);transform:scaleX(0);transform-origin:left;z-index:50}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+  :root{
+    --void:#04090d;
+    --deep:#081620;
+    --panel:#0b1c29;
+    --panel-2:#0f2436;
+    --panel-3:#13304a;
+    --wire:#1f4c68;
+    --signal:#16c9b0;
+    --signal-soft:#8be7d8;
+    --signal-dim:rgba(22,201,176,0.14);
+    --alert:#e8823f;
+    --alert-dim:rgba(232,130,63,0.15);
+    --paper:#e7f1ef;
+    --paper-dim:rgba(231,241,239,0.64);
+    --line:rgba(139,231,216,0.12);
+    --shadow:0 24px 70px rgba(2,10,14,0.5);
+    --safe-t:env(safe-area-inset-top, 0px);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:calc(96px + var(--safe-t)); height:100%;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+    padding-bottom:var(--safe-b);
+    height:100%;
+  }
+  h1,h2,h3,.display{ font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em; margin:0; }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  :focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:4px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  section{position:relative;}
+  button{font-family:inherit;}
 
-.hero{min-height:92vh;display:grid;grid-template-columns:1.25fr .75fr;gap:45px;align-items:center;padding:60px 0}
-.eyebrow{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--title)}
-h1,h2{font-family:'Playfair Display',serif;color:var(--title);font-weight:800}
-h1{font-size:clamp(3rem,7.4vw,6.2rem);line-height:.95;letter-spacing:-.04em;margin:24px 0 20px}
-h1 em{background:linear-gradient(100deg,#ff4f9f,#b06bff,#ff9a6b,#ff4f9f);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding-right:.08em}
-@keyframes shine{to{background-position:300%}}
-.hero p{font-size:1.08rem;line-height:1.7;max-width:600px;color:var(--muted)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
-.btn{border:0;border-radius:99px;padding:14px 22px;font-weight:800;text-decoration:none;background:var(--hot);color:#fff;box-shadow:0 10px 26px var(--glow);transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}
-.btn.alt{background:var(--card);color:var(--title);border:1px solid var(--line);box-shadow:none}
-.stamp{font-weight:800;color:var(--title)}
-.hero small{display:block;margin-top:8px;color:var(--muted)}
-.polaroid{background:#fff;color:#8f3d65;padding:14px 14px 20px;border-radius:12px;transform:rotate(4deg);box-shadow:0 28px 65px var(--glow);text-align:center;font-weight:800;animation:sway 6s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(-1deg) translateY(-12px)}}
-.media{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));font-size:4rem}
-.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.polaroid .media{aspect-ratio:1;border-radius:8px;margin-bottom:14px}
-.count{display:flex;gap:10px;margin:22px 0}
-.count[hidden]{display:none}
-.count div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:70px;text-align:center;font-size:.72rem;color:var(--muted)}
-.count b{display:block;font-size:1.6rem;color:var(--title)}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-track{background:var(--void);}
+  ::-webkit-scrollbar-thumb{background:var(--panel-3); border-radius:6px; border:2px solid var(--void);}
+  ::-webkit-scrollbar-thumb:hover{background:var(--wire);}
+  html{scrollbar-color:var(--panel-3) var(--void); scrollbar-width:thin;}
 
-.marquee{overflow:hidden;background:#d42c7d;color:#fff;padding:13px 0;transform:rotate(-1.2deg) scale(1.02);font-weight:800;white-space:nowrap}
-.marquee div{display:inline-block;animation:slide 26s linear infinite}
-@keyframes slide{to{transform:translateX(-50%)}}
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.28;
+    mask-image:radial-gradient(ellipse 900px 700px at 70% 0%, black 10%, transparent 72%);
+  }
 
-.toolbar{position:sticky;top:0;z-index:20;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);margin-top:28px;padding:12px 0}
-.tools{display:flex;gap:9px;align-items:center}
-.brand{font-weight:800;color:var(--title);margin-right:auto}
-#search{width:240px;min-width:0;border:1px solid var(--line);border-radius:99px;background:var(--solid);padding:10px 16px}
-.icon{border:1px solid var(--line);background:var(--solid);border-radius:99px;height:43px;min-width:43px;padding:0 13px;font-weight:800}
-.icon[aria-pressed=true]{background:var(--hot);color:#fff}
-nav{display:flex;gap:8px;overflow-x:auto;margin-top:11px;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;text-decoration:none;padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--solid);font-size:.82rem;font-weight:700}
-nav a.on,nav a:hover{background:var(--hot);color:#fff}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--signal);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"›"; font-weight:700; color:var(--signal);}
 
-.intro{text-align:center;padding:50px 0 5px}
-.intro h2{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 8px}
-.intro p{color:var(--muted);margin:0}
-.category{padding:36px 0 10px;scroll-margin-top:110px}
-.category h2{font-size:clamp(1.45rem,4vw,2.1rem);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
-.item{--x:50%;--y:50%;position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .2s,box-shadow .3s}
-.item:hover{box-shadow:0 20px 45px var(--glow)}
-.item::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#ffffff66,transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
-.item:hover::after{opacity:1}
-.item .media{height:215px;font-size:5.5rem}
-.item .media span{filter:drop-shadow(0 12px 12px #6b184433);transition:transform .35s}
-.item:hover .media span{transform:scale(1.18) rotate(-7deg)}
-.item .media img{transition:transform .5s}
-.item:hover .media img{transform:scale(1.06)}
-.fav{position:absolute;right:12px;top:12px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#d42c7d;font-size:1.25rem;box-shadow:0 5px 16px #0002}
-.body{padding:18px;display:flex;flex-direction:column;flex:1}
-.body h3{margin:0 0 7px;font-size:1.1rem}
-.body p{margin:0 0 17px;color:var(--muted);font-size:.91rem;line-height:1.5}
-.links{margin-top:auto;display:grid;gap:8px}
-.link,.give{display:block;width:100%;text-align:center;padding:11px;border-radius:14px;font-weight:800;font-size:.87rem;text-decoration:none}
-.link{background:var(--soft);color:var(--title)}
-.link.free{background:none;border:1px dashed var(--line)}
-.give{border:1px solid var(--line);background:none}
-.item.given .media{filter:grayscale(.7)}
-.item.given .give{background:#24734d;color:#fff}
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(6,14,20,0.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding-top:var(--safe-t);
+  }
+  .nav{
+    max-width:1180px;margin:0 auto;padding:14px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand .mark{width:32px;height:32px;flex-shrink:0;}
+  .brand span{font-family:'Space Grotesk';font-weight:700;font-size:19px;letter-spacing:0.01em;}
+  .brand span em{font-style:normal;color:var(--signal);}
+  .nav-links{display:flex;gap:34px;font-size:14.5px;font-weight:500;color:var(--paper-dim);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--signal-soft);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:8px;
+    font-weight:600;font-size:14px;
+    border:1px solid transparent;
+    cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .2s, border-color .2s, opacity .2s;
+    background:none;
+  }
+  .btn-primary{background:var(--signal);color:var(--void);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(22,201,176,0.26);}
+  .btn-ghost{border-color:rgba(139,231,216,0.3); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--signal); color:var(--signal-soft);}
+  .btn-sm{padding:8px 14px; font-size:12.5px;}
+  .btn-sm.active-mode{border-color:var(--signal); background:var(--signal-dim); color:var(--signal-soft);}
+  .btn:disabled{opacity:0.45; cursor:not-allowed; transform:none !important; box-shadow:none !important;}
+  .nav .btn{padding:9px 18px;font-size:13.5px;}
 
-.meme{display:grid;grid-template-columns:270px 1fr;align-items:center;gap:28px;max-width:860px;margin:45px auto;padding:18px;border:1px solid var(--line);border-radius:30px;background:var(--card);box-shadow:0 18px 45px var(--glow)}
-.meme .media{height:210px;border-radius:20px}
-.meme strong{font:800 clamp(1.3rem,3vw,1.85rem)/1.2 'Playfair Display',serif;color:var(--title)}
-.meme p{color:var(--muted);line-height:1.55;margin:10px 0 0}
-#empty{text-align:center;padding:60px 0;color:var(--muted)}
-.end{text-align:center;padding:42px 22px;margin:50px 0 25px;border-radius:34px;background:linear-gradient(135deg,var(--a),var(--b))}
-.end .media{width:min(270px,85%);height:230px;margin:0 auto 20px;border-radius:24px}
-.end h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 12px}
-.end p{max-width:620px;margin:0 auto 24px;line-height:1.65}
-footer{text-align:center;padding:15px 20px 95px;color:var(--muted);font-size:.85rem}
-.top{position:fixed;right:17px;bottom:17px;z-index:19;padding:12px 17px}
-dialog{border:1px solid var(--line);border-radius:30px;background:var(--solid);color:var(--text);width:min(420px,90vw);padding:32px;text-align:center;box-shadow:0 30px 90px #0006}
-dialog::backdrop{background:#2b0a20a6;backdrop-filter:blur(7px)}
-#rEmoji{font-size:5rem}
-#rName{min-height:2.5em;margin:10px 0}
-dialog .actions{justify-content:center;margin-bottom:0}
-[hidden]{display:none!important}
+  .ticker-bar{overflow:hidden; border-top:1px solid var(--line);}
+  .ticker-mask{-webkit-mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent); mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);}
+  .ticker-track{display:flex; width:max-content; gap:46px; padding:8px 0; animation:tickerScroll 34s linear infinite;}
+  .ticker-bar:hover .ticker-track{animation-play-state:paused;}
+  @keyframes tickerScroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .ticker-item{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--paper-dim); white-space:nowrap; display:flex; gap:7px; align-items:center;}
+  .ticker-item b{color:var(--signal-soft); font-weight:600;}
+  .ticker-item b.warn-text{color:var(--alert);}
+  .ticker-item .sep{color:var(--wire);}
 
-@media(max-width:760px){
- .hero{grid-template-columns:1fr;padding:42px 0;text-align:center;gap:30px}
- .hero p{margin-inline:auto}.actions,.count{justify-content:center}
- .polaroid{width:min(280px,80%);margin:auto}
- .brand{display:none}#search{flex:1;width:0}
- .meme{grid-template-columns:1fr;text-align:center}
- .grid{grid-template-columns:1fr 1fr;gap:12px}
- .item .media{height:150px;font-size:4rem}.body{padding:13px}.body h3{font-size:.98rem}.body p{font-size:.82rem}
-}
-@media(max-width:370px){.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  .hero{
+    padding:calc(190px + var(--safe-t)) 0 108px;
+    background:
+      radial-gradient(ellipse 900px 520px at var(--mx,82%) var(--my,8%), rgba(22,201,176,0.11), transparent 60%),
+      radial-gradient(ellipse 700px 500px at -5% 90%, rgba(19,48,74,0.55), transparent 60%),
+      var(--deep);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:60px; align-items:center; position:relative; z-index:1;}
+  .hero h1{font-size:clamp(34px,4.6vw,54px); line-height:1.08; margin:18px 0 22px;}
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lead{font-size:17px; line-height:1.65; color:var(--paper-dim); max-width:500px; margin-bottom:34px;}
+  .hero-ctas{display:flex; gap:14px; margin-bottom:46px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:36px;}
+  .hero-stats div{border-left:1px solid var(--line); padding-left:14px;}
+  .hero-stats .num{font-family:'Space Grotesk'; font-size:24px; font-weight:700; color:var(--signal-soft);}
+  .hero-stats .lbl{font-size:12.5px; color:var(--paper-dim);}
+
+  .hero-visual{position:relative; height:400px;}
+  .schematic{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
+  .wire{fill:none; stroke:var(--wire); stroke-width:2; stroke-linecap:round; stroke-dasharray:5 9;}
+  .wire.flow{animation:flow 3.4s linear infinite;}
+  .wire.flow.d2{animation-delay:-0.85s;}
+  .wire.flow.d3{animation-delay:-1.7s;}
+  .wire.flow.d4{animation-delay:-2.55s;}
+  @keyframes flow{to{stroke-dashoffset:-140;}}
+
+  .node-ring{fill:none; stroke:var(--signal); stroke-width:1.6; opacity:0.55; transform-box:fill-box; transform-origin:center; animation:ringPulse 4.2s ease-out infinite;}
+  .node-dot{fill:var(--signal-soft);}
+  .node.n2 .node-ring{animation-delay:1.05s;}
+  .node.n3 .node-ring{animation-delay:2.1s;}
+  .node.n4 .node-ring{animation-delay:3.15s;}
+  @keyframes ringPulse{0%{opacity:.5; transform:scale(1);} 75%{opacity:0; transform:scale(2.1);} 100%{opacity:0; transform:scale(2.1);}}
+  .node-label{font-family:'JetBrains Mono'; font-size:9.5px; fill:var(--paper-dim); letter-spacing:.02em;}
+
+  .chip-box{fill:var(--panel-2); stroke:var(--wire); stroke-width:1.4;}
+  .chip-title{font-family:'JetBrains Mono'; font-size:10px; fill:var(--signal-soft); letter-spacing:.06em;}
+  .chip-sub{font-family:'JetBrains Mono'; font-size:8px; fill:var(--paper-dim);}
+  .scope-bg{fill:rgba(4,9,13,0.6);}
+  .scope-wave{stroke:var(--signal); stroke-width:1.3; fill:none; opacity:.85;}
+  .scope-sweep{fill:var(--signal-dim); animation:sweep 3s linear infinite;}
+  @keyframes sweep{0%{transform:translateX(0);} 100%{transform:translateX(64px);}}
+
+  .alert-ring{fill:none; stroke:var(--alert); stroke-width:1.6; opacity:.45; transform-box:fill-box; transform-origin:center; animation:ringPulse 5s ease-out infinite; animation-delay:1.2s;}
+  .alert-bell{fill:var(--alert); opacity:.8;}
+  #node-alert.armed .alert-ring{stroke:var(--alert); animation:alertFlash .5s ease-in-out 4;}
+  #node-alert.armed .alert-bell{fill:var(--alert); filter:drop-shadow(0 0 6px rgba(232,130,63,0.7));}
+  @keyframes alertFlash{0%,100%{opacity:.4; transform:scale(1);} 50%{opacity:1; transform:scale(1.3);}}
+
+  .sec-head{max-width:640px; margin-bottom:56px; position:relative; z-index:1;}
+  .sec-head h2{font-size:clamp(26px,3.2vw,36px); margin-top:14px; line-height:1.18;}
+  .sec-head p{color:var(--paper-dim); font-size:15.5px; line-height:1.6; margin-top:14px;}
+  section.pad{padding:104px 0; position:relative;}
+  .divider{height:1px; background:var(--line); max-width:1180px; margin:0 auto;}
+
+  .ps-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; position:relative; z-index:1;}
+  .ps-card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:34px;}
+  .ps-card.solucao{border-color:rgba(22,201,176,0.32); background:linear-gradient(165deg, rgba(22,201,176,0.06), var(--panel) 45%);}
+  .ps-card h3{font-size:19px; margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .dot.red{background:#e2685f; box-shadow:0 0 10px rgba(226,104,95,0.5);}
+  .dot.cyan{background:var(--signal); box-shadow:0 0 10px rgba(22,201,176,0.5);}
+  .ps-card ul{margin:0;padding:0;list-style:none;}
+  .ps-card li{padding:12px 0; border-top:1px solid var(--line); font-size:14.5px; line-height:1.55; color:var(--paper); opacity:0.92; display:flex; gap:10px;}
+  .ps-card li:first-child{border-top:none;}
+  .ps-card li::before{content:"—"; opacity:0.4; flex-shrink:0;}
+
+  .product{background:var(--void);}
+  .product-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:70px; align-items:center; position:relative; z-index:1;}
+  .board-wrap{position:relative;}
+  .board-wrap svg{width:100%; height:auto;}
+  .pin-line{stroke:var(--wire); stroke-width:1.5; transition:stroke .25s, stroke-width .25s;}
+  .pin-dot{fill:var(--wire); transition:fill .25s, r .25s;}
+  .pin-label{font-family:'JetBrains Mono'; font-size:9px; fill:var(--paper-dim); opacity:0.65; transition:fill .25s, opacity .25s;}
+  .pin.active .pin-line{stroke:var(--signal); stroke-width:2.2;}
+  .pin.active .pin-dot{fill:var(--signal-soft); r:5;}
+  .pin.active .pin-label{fill:var(--signal-soft); opacity:1;}
+  .cpu-glow{animation:cpuGlow 3.4s ease-in-out infinite;}
+  @keyframes cpuGlow{0%,100%{opacity:.75;} 50%{opacity:.4;}}
+
+  .sensor-specs{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .spec-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; transition:border-color .2s, transform .2s, background .25s; cursor:default;}
+  .spec-card:hover, .spec-card:focus-within{border-color:rgba(22,201,176,0.4); transform:translateY(-3px); background:linear-gradient(165deg, rgba(22,201,176,0.05), var(--panel) 60%);}
+  .spec-card .tag{font-family:'JetBrains Mono'; font-size:11px; color:var(--signal);}
+  .spec-card h4{font-family:'Space Grotesk'; font-size:16px; margin:8px 0 6px;}
+  .spec-card p{font-size:13px; color:var(--paper-dim); line-height:1.5; margin:0;}
+  .spec-card.wide{grid-column:1 / -1;}
+
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; z-index:1;}
+  .step{position:relative; padding:0 22px 0 0;}
+  .step:not(:last-child)::after{
+    content:""; position:absolute; top:22px; right:0; width:22px; height:1px;
+    background:repeating-linear-gradient(90deg, var(--signal) 0 4px, transparent 4px 8px);
+  }
+  .step-num{font-family:'JetBrains Mono'; font-size:13px; color:var(--void); background:var(--signal); width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:600; margin-bottom:18px;}
+  .step h4{font-family:'Space Grotesk'; font-size:16.5px; margin-bottom:9px;}
+  .step p{font-size:13.5px; color:var(--paper-dim); line-height:1.55;}
+
+  .panel-sec{background:radial-gradient(ellipse 900px 500px at 50% 0%, rgba(22,201,176,0.07), transparent 60%), var(--void);}
+  .dashboard{background:linear-gradient(180deg, var(--panel), var(--deep)); border:1px solid var(--line); border-radius:20px; padding:28px; box-shadow:var(--shadow); position:relative; z-index:1;}
+  .dash-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; flex-wrap:wrap; gap:12px;}
+  .dash-title{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono'; font-size:13px; color:var(--paper-dim);}
+  .dash-telemetry-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+    margin-bottom:18px; padding:12px 14px; border-radius:12px;
+    background:rgba(4,9,13,0.48); border:1px solid var(--line);
+    font-family:'JetBrains Mono'; font-size:11.5px;
+  }
+  .dash-metric{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .dash-metric span{color:var(--paper-dim);}
+  .dash-metric strong{color:var(--signal-soft); font-weight:600;}
+  .dash-metric strong.warn{color:var(--alert);}
+  .dash-controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .status-badge{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:rgba(22,201,176,0.09); border:1px solid rgba(22,201,176,0.32); font-family:'JetBrains Mono'; font-size:12px; color:var(--signal-soft); transition:all .4s ease;}
+  .status-badge .pulse-dot{width:8px;height:8px;border-radius:50%; background:var(--signal); animation:blink 1.6s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .status-badge.warn{background:rgba(232,130,63,0.11); border-color:rgba(232,130,63,0.38); color:var(--alert);}
+  .status-badge.warn .pulse-dot{background:var(--alert);}
+
+  .toast{
+    display:flex; align-items:flex-start; gap:12px;
+    background:linear-gradient(165deg, rgba(232,130,63,0.13), var(--panel-2));
+    border:1px solid rgba(232,130,63,0.38); border-radius:12px; padding:14px 16px; margin-bottom:18px;
+    opacity:0; transform:translateY(-10px); max-height:0; overflow:hidden; padding-top:0; padding-bottom:0; border-width:0; margin-bottom:0;
+    transition:opacity .35s ease, transform .35s ease, max-height .4s ease, padding .4s ease, margin .4s ease, border-width .4s ease;
+  }
+  .toast.show{opacity:1; transform:translateY(0); max-height:110px; padding-top:14px; padding-bottom:14px; border-width:1px; margin-bottom:18px;}
+  .toast .t-icon{width:30px; height:30px; border-radius:8px; background:var(--alert); color:var(--void); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px;}
+  .toast strong{display:block; font-size:13.5px; margin-bottom:2px;}
+  .toast span{font-size:12.5px; color:var(--paper-dim); line-height:1.4;}
+
+  .sensor-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  .sensor-card{background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; transition:border-color .4s, transform .2s;}
+  .sensor-card:hover{transform:translateY(-2px);}
+  .sensor-card.warn{border-color:rgba(232,130,63,0.45);}
+  .s-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+  .s-label{font-family:'JetBrains Mono'; font-size:10.5px; letter-spacing:.02em; color:var(--paper-dim); line-height:1.3;}
+  .s-dot{width:6px;height:6px;border-radius:50%; background:var(--signal); transition:background .3s;}
+  .sensor-card.warn .s-dot{background:var(--alert); animation:blink 1s ease-in-out infinite;}
+  .s-value{font-family:'Space Grotesk'; font-size:24px; font-weight:700; margin:2px 0 10px; color:var(--signal-soft); transition:color .3s;}
+  .s-value .unit{font-size:12px; font-weight:500; opacity:0.6; margin-left:2px;}
+  .sensor-card.warn .s-value{color:var(--alert);}
+  .s-track{position:relative; height:5px; border-radius:4px; background:var(--panel-3); margin-bottom:10px; overflow:visible;}
+  .s-fill{position:absolute; inset:0; width:0%; border-radius:4px; background:var(--signal); transition:width .8s ease, background .3s;}
+  .sensor-card.warn .s-fill{background:var(--alert);}
+  .s-threshold{position:absolute; top:-3px; width:2px; height:11px; background:var(--paper-dim); opacity:.55; left:80%;}
+  .s-spark{width:100%; height:26px; display:block;}
+  .s-spark polyline{fill:none; stroke:var(--signal); stroke-width:1.5; opacity:0.7;}
+  .sensor-card.warn .s-spark polyline{stroke:var(--alert);}
+
+  .cta-sec{
+    background:linear-gradient(135deg, var(--panel-3), var(--panel-2) 60%);
+    border-radius:24px; padding:64px 56px; max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+    position:relative; overflow:hidden; z-index:1;
+  }
+  .cta-sec::after{content:""; position:absolute; right:-60px; top:-60px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(22,201,176,0.2), transparent 70%);}
+  .cta-sec h2{font-size:28px; max-width:420px; position:relative;}
+  .cta-sec p{color:var(--paper-dim); margin-top:10px; max-width:420px; position:relative;}
+  .cta-form{position:relative; z-index:1;}
+
+  footer{padding:56px 0 calc(34px + var(--safe-b)); border-top:1px solid var(--line); margin-top:100px; position:relative; z-index:1;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px;}
+  .footer-brand{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .footer-brand .mark{width:26px;height:26px;}
+  .footer-brand span{font-family:'Space Grotesk'; font-weight:700; font-size:16px;}
+  footer p.small{font-size:13px; color:var(--paper-dim); max-width:280px; line-height:1.6;}
+  .footer-cols{display:flex; gap:60px;}
+  .footer-col h5{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--signal); margin-bottom:14px;}
+  .footer-col a{display:block; font-size:13.5px; color:var(--paper); opacity:0.75; margin-bottom:10px; transition:opacity .2s;}
+  .footer-col a:hover{opacity:1;}
+  .footer-bottom{margin-top:46px; padding-top:22px; border-top:1px solid var(--line); font-size:12.5px; color:var(--paper-dim); opacity:0.85; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:920px){
+    .hero-grid, .product-grid, .ps-grid{grid-template-columns:1fr;}
+    .hero-visual{height:280px; order:-1;}
+    .steps{grid-template-columns:1fr 1fr; row-gap:34px;}
+    .step:nth-child(2)::after{display:none;}
+    .sensor-grid{grid-template-columns:repeat(2,1fr);}
+    .dash-telemetry-strip{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .cta-sec{padding:44px 30px; flex-direction:column; align-items:flex-start;}
+  }
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr;}
+    .step::after{display:none;}
+    .sensor-grid{grid-template-columns:1fr 1fr;}
+    .wrap{padding:0 20px;}
+    section.pad{padding:70px 0;}
+  }
+
+  .menu-toggle{display:none;border:1px solid var(--line);background:var(--panel);color:var(--paper);border-radius:8px;padding:8px 11px;font-size:18px;cursor:pointer;}
+  .trust-strip{background:rgba(11,28,41,.58);border-bottom:1px solid var(--line);border-top:1px solid var(--line);}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+  .trust-grid>div{display:flex;align-items:center;gap:12px;padding:23px 18px;border-right:1px solid var(--line);}
+  .trust-grid>div:first-child{padding-left:32px;}
+  .trust-grid>div:last-child{border-right:0;}
+  .trust-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--signal-dim);color:var(--signal);font-weight:700;}
+  .trust-grid strong{display:block;font-size:13px;margin-bottom:3px;}
+  .trust-grid small{display:block;color:var(--paper-dim);font-size:11.5px;line-height:1.35;}
+  .benefits{background:radial-gradient(ellipse 700px 400px at 10% 20%,rgba(22,201,176,.06),transparent 65%);}
+  .benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;position:relative;z-index:1;}
+  .benefit-card{min-height:210px;padding:25px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(155deg,var(--panel),rgba(8,22,32,.72));transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .benefit-card:hover{transform:translateY(-5px);border-color:rgba(22,201,176,.38);box-shadow:0 18px 45px rgba(0,0,0,.25);}
+  .benefit-number{font-family:'JetBrains Mono';color:var(--signal);font-size:11px;}
+  .benefit-card h3{font-size:19px;margin:35px 0 10px;}
+  .benefit-card p{font-size:13.5px;color:var(--paper-dim);line-height:1.55;margin:0;}
+  .lead-form{width:min(500px,100%);display:flex;flex-direction:column;gap:12px;}
+  .lead-form label{font-size:11px;color:var(--paper-dim);font-family:'JetBrains Mono';display:flex;flex-direction:column;gap:6px;}
+  .lead-form input,.lead-form textarea{width:100%;border:1px solid rgba(139,231,216,.18);background:rgba(4,9,13,.58);color:var(--paper);border-radius:8px;padding:11px 12px;font:13px 'Inter',sans-serif;outline:none;resize:vertical;}
+  .lead-form input:focus,.lead-form textarea:focus{border-color:var(--signal);box-shadow:0 0 0 3px rgba(22,201,176,.08);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .lead-form small{font-size:10.5px;color:var(--paper-dim);line-height:1.4;}
+  .lead-form .btn{justify-content:center;margin-top:2px;}
+  .back-top{position:fixed;right:24px;bottom:24px;z-index:90;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(11,28,41,.9);backdrop-filter:blur(10px);color:var(--signal-soft);font-size:18px;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;}
+  .back-top.show{opacity:1;transform:none;pointer-events:auto;}
+  .mobile-open .nav-links{display:flex;position:absolute;left:20px;right:20px;top:64px;flex-direction:column;gap:0;padding:8px;background:rgba(6,14,20,.97);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);}
+  .mobile-open .nav-links a{padding:13px 14px;border-bottom:1px solid var(--line);}
+  .mobile-open .nav-links a:last-child{border-bottom:0;}
+  @media (max-width:1000px){
+    .benefit-grid{grid-template-columns:1fr 1fr;}
+    .trust-grid{grid-template-columns:1fr 1fr;}
+    .trust-grid>div{border-bottom:1px solid var(--line);}
+  }
+  @media (max-width:920px){
+    .menu-toggle{display:block;margin-left:auto;margin-right:10px;}
+    .nav-demo{display:none;}
+  }
+  @media (max-width:560px){
+    .trust-grid{grid-template-columns:1fr;}
+    .trust-grid>div,.trust-grid>div:first-child{padding:16px 20px;border-right:0;}
+    .benefit-grid{grid-template-columns:1fr;}
+    .benefit-card{min-height:175px;}
+    .form-row{grid-template-columns:1fr;}
+    .back-top{right:16px;bottom:16px;}
+  }
+
+  .explode-stage{
+    display:grid; grid-template-columns:1.45fr 0.55fr;
+    background:linear-gradient(160deg, var(--panel-2), var(--panel));
+    border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    margin-bottom:34px; box-shadow:var(--shadow); position:relative; z-index:1;
+  }
+  .explode-viewport{
+    position:relative; min-height:520px;
+    background:radial-gradient(circle at 50% 45%, #112a3e 0%, #050c12 85%);
+    border-right:1px solid var(--line);
+  }
+  #explodeCanvasMount{width:100%; height:100%; min-height:520px; cursor:grab; touch-action:none;}
+  #explodeCanvasMount:active{cursor:grabbing;}
+  .exp-overlay-top{
+    position:absolute; top:14px; left:14px; right:14px; z-index:4;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    pointer-events:none;
+  }
+  .exp-badge{
+    font-family:'JetBrains Mono'; font-size:11px; color:var(--signal-soft);
+    background:rgba(4,9,13,0.82); border:1px solid rgba(22,201,176,0.32);
+    padding:7px 12px; border-radius:8px;
+  }
+  .exp-cams{display:flex; gap:6px; flex-wrap:wrap; pointer-events:auto;}
+  .exp-cam-btn{
+    font-family:'JetBrains Mono'; font-size:10.5px; color:var(--paper-dim);
+    background:rgba(11,28,41,0.9); border:1px solid var(--line);
+    padding:6px 10px; border-radius:7px; cursor:pointer; transition:.2s;
+  }
+  .exp-cam-btn:hover, .exp-cam-btn.active{border-color:var(--signal); color:var(--signal-soft); background:var(--signal-dim);}
+  .exp-overlay-bot{
+    position:absolute; bottom:14px; left:14px; right:14px; z-index:4; pointer-events:none;
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    font-family:'JetBrains Mono'; font-size:10.5px; color:var(--paper-dim);
+    background:rgba(4,9,13,0.78); border:1px solid var(--line);
+    padding:6px 10px; border-radius:7px;
+  }
+  .exp-side{padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;}
+  .exp-box{background:rgba(4,9,13,0.52); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px;}
+  .exp-box-top{display:flex; justify-content:space-between; font-family:'JetBrains Mono'; font-size:11px; color:var(--paper-dim); margin-bottom:10px;}
+  .exp-box-top strong{color:var(--signal-soft);}
+  .exp-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .exp-act-btn{
+    padding:8px 10px; border-radius:8px; border:1px solid var(--line);
+    background:var(--panel); color:var(--paper-dim); font-family:'JetBrains Mono'; font-size:11.5px; font-weight:600;
+    cursor:pointer; transition:.2s;
+  }
+  .exp-act-btn.active{border-color:var(--signal); color:var(--signal-soft); background:var(--signal-dim);}
+  input[type="range"].exp-slider{
+    -webkit-appearance:none; width:100%; height:5px; border-radius:4px;
+    background:var(--panel-3); outline:none; cursor:pointer;
+  }
+  input[type="range"].exp-slider::-webkit-slider-thumb{
+    -webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+    background:var(--signal); cursor:pointer; box-shadow:0 0 10px rgba(22,201,176,0.45);
+  }
+  .exp-shades{display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
+  .exp-sh-btn{
+    padding:7px 6px; border-radius:7px; border:1px solid var(--line);
+    background:var(--panel); color:var(--paper-dim); font-family:'JetBrains Mono'; font-size:10.5px; cursor:pointer;
+  }
+  .exp-sh-btn.active{border-color:var(--signal); color:var(--signal-soft); background:var(--signal-dim);}
+  .exp-parts{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
+  .exp-part-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 11px; border-radius:8px; background:rgba(4,9,13,0.52);
+    border:1px solid var(--line); font-size:12px; cursor:pointer; transition:.2s;
+  }
+  .exp-part-item:hover, .exp-part-item.highlighted{border-color:var(--signal); background:rgba(22,201,176,0.08);}
+  .exp-part-dot{width:8px; height:8px; border-radius:2px; display:inline-block; margin-right:8px;}
+  .exp-part-spec{font-family:'JetBrains Mono'; font-size:10px; color:var(--paper-dim);}
+  @media(max-width:1000px){
+    .explode-stage{grid-template-columns:1fr;}
+    .explode-viewport{border-right:0; border-bottom:1px solid var(--line); min-height:400px;}
+    #explodeCanvasMount{min-height:400px;}
+  }
+
+  .models-section{background:radial-gradient(ellipse 800px 460px at 85% 15%,rgba(22,201,176,.055),transparent 65%),var(--void);}
+  .models-intro{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:28px;}
+  .models-intro .sec-head{margin-bottom:0;}
+  .models-intro .models-count{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px 20px;min-width:145px;}
+  .models-count strong{display:block;font:700 30px 'Space Grotesk';color:var(--signal-soft);}
+  .models-count span{font:10px 'JetBrains Mono';color:var(--paper-dim);text-transform:uppercase;letter-spacing:.04em;}
+  .model-filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 30px;}
+  .model-filter{border:1px solid var(--line);background:var(--panel);color:var(--paper-dim);padding:9px 15px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;}
+  .model-filter:hover,.model-filter[aria-pressed="true"]{border-color:var(--signal);background:var(--signal-dim);color:var(--signal-soft);}
+  .model-group{margin:0 0 48px;scroll-margin-top:115px;}
+  .model-group[hidden]{display:none!important;}
+  .model-group-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
+  .model-group-head h3{font-size:23px;margin-top:8px;}
+  .model-group-head p{font-size:13px;color:var(--paper-dim);line-height:1.55;margin:0;max-width:430px;}
+  .model-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;position:relative;z-index:1;}
+  .model-card{overflow:hidden;background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:14px;transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .model-card:hover{transform:translateY(-4px);border-color:rgba(22,201,176,.42);box-shadow:0 18px 45px rgba(0,0,0,.25);}
+  .model-image-button{display:block;width:100%;height:255px;padding:14px;border:0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at center,#102638 0%,#050b10 76%);cursor:zoom-in;position:relative;}
+  .model-image-button img{width:100%;height:100%;object-fit:contain;transition:transform .25s;}
+  .model-card:hover .model-image-button img{transform:scale(1.035);}
+  .model-image-button:after{content:"AMPLIAR ↗";position:absolute;right:12px;bottom:11px;padding:6px 8px;border:1px solid rgba(139,231,216,.2);border-radius:5px;background:rgba(4,9,13,.82);color:var(--signal-soft);font:9px 'JetBrains Mono';opacity:0;transition:opacity .2s;}
+  .model-card:hover .model-image-button:after,.model-image-button:focus-visible:after{opacity:1;}
+  .model-image-button.missing{cursor:default;}
+  .model-image-button.missing img{display:none;}
+  .model-image-button.missing:before{content:"Imagem não encontrada";position:absolute;inset:0;display:grid;place-items:center;color:var(--paper-dim);font:11px 'JetBrains Mono';}
+  .model-image-button.missing:after{display:none;}
+  .model-card-info{padding:17px 19px 19px;}
+  .model-card-info .tag{font:10px 'JetBrains Mono';color:var(--signal);letter-spacing:.035em;}
+  .model-card-info h4{font:600 17px 'Space Grotesk';margin:8px 0 6px;}
+  .model-card-info p{font-size:12.5px;color:var(--paper-dim);line-height:1.55;margin:0;}
+  .models-note{border:1px solid var(--line);border-radius:11px;background:rgba(11,28,41,.65);padding:15px 18px;color:var(--paper-dim);font-size:12.5px;line-height:1.6;}
+  .models-note strong{color:var(--signal-soft);}
+  .models-lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;flex-direction:column;gap:13px;padding:24px;}
+  .models-lightbox.open{display:flex;}
+  .models-lightbox img{max-width:min(1100px,94vw);max-height:76vh;object-fit:contain;background:#050b10;border:1px solid var(--line);border-radius:12px;}
+  .models-lightbox p{margin:0;color:var(--paper-dim);font-size:13px;text-align:center;}
+  .models-lightbox-close{position:absolute;top:20px;right:22px;border:1px solid var(--line);background:var(--panel);color:var(--paper);border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer;}
+  .models-lightbox-nav{display:flex;gap:10px;}
+  .models-lightbox-nav button{border:1px solid var(--line);background:var(--panel);color:var(--signal-soft);border-radius:8px;padding:9px 14px;cursor:pointer;}
+  .models-lightbox-nav button:disabled{opacity:.35;cursor:not-allowed;}
+  @media(max-width:1000px){.model-gallery{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:560px){.models-intro{align-items:flex-start;flex-direction:column;}.model-gallery{grid-template-columns:1fr;}.model-image-button{height:250px;}.model-group-head{align-items:flex-start;flex-direction:column;}.models-lightbox{padding:15px;}.models-lightbox img{max-width:96vw;max-height:70vh;}}
+
+  .team-section{background:radial-gradient(ellipse 800px 460px at 15% 10%,rgba(22,201,176,.06),transparent 65%),var(--void);}
+  .team-intro{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:34px;}
+  .team-intro .sec-head{margin-bottom:0;}
+  .team-count{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px 20px;min-width:145px;}
+  .team-count strong{display:block;font:700 30px 'Space Grotesk',sans-serif;color:var(--signal-soft);}
+  .team-count span{font:10px 'JetBrains Mono',monospace;color:var(--paper-dim);text-transform:uppercase;letter-spacing:.04em;}
+  .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;position:relative;z-index:1;}
+  .team-card{position:relative;display:flex;align-items:center;gap:24px;padding:28px 28px 28px 26px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel-2),var(--panel));overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;}
+  .team-card::before{content:"";position:absolute;top:10px;left:10px;width:14px;height:14px;border-top:1.5px solid var(--signal);border-left:1.5px solid var(--signal);border-radius:3px 0 0 0;opacity:.55;transition:opacity .2s;}
+  .team-card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(22,201,176,.14),transparent 70%);pointer-events:none;}
+  .team-card:hover{transform:translateY(-4px);border-color:rgba(22,201,176,.45);box-shadow:var(--shadow);}
+  .team-card:hover::before{opacity:1;}
+  .team-avatar{flex-shrink:0;position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 210deg,var(--signal),var(--wire) 45%,var(--signal) 100%);padding:2px;}
+  .team-avatar span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,var(--panel-3),var(--deep));font:700 28px 'Space Grotesk',sans-serif;color:var(--signal-soft);letter-spacing:.02em;}
+  .team-avatar i{position:absolute;right:3px;bottom:5px;width:15px;height:15px;border-radius:50%;background:var(--signal);border:3px solid var(--panel);box-shadow:0 0 10px rgba(22,201,176,.6);}
+  .team-body{position:relative;z-index:1;min-width:0;}
+  .team-tag{display:inline-block;font:11px 'JetBrains Mono',monospace;color:var(--signal);padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--signal-dim);}
+  .team-card h3{font-size:clamp(19px,2vw,23px);line-height:1.2;margin:12px 0 8px;color:var(--paper);}
+  .team-card p{font:11.5px 'JetBrains Mono',monospace;color:var(--paper-dim);margin:0;}
+  @media(max-width:920px){.team-grid{grid-template-columns:1fr;}}
+  @media(max-width:560px){.team-intro{align-items:flex-start;flex-direction:column;}.team-card{gap:18px;padding:22px 20px;}.team-avatar{width:72px;height:72px;}.team-avatar span{font-size:22px;}}
 </style>
 </head>
-<body id="top">
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="progress"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
+<body>
 
-<header class="hero wrap">
- <div>
-  <span class="eyebrow">✦ edição especial · aniversário ✦</span>
-  <h1>Operação:<br><em>presente perfeito</em> 💗</h1>
-  <p>Amigas, sejam muito bem-vindas ao guia oficial de como fazer uma garota ficar extremamente feliz no próprio aniversário. Reuni algumas ideias, links e pequenos sinais do universo. Escolham com carinho! 🎁</p>
-  <div class="count" id="count" hidden></div>
-  <div class="actions">
-   <a class="btn" href="#catalogo">ver os presentes 🎁</a>
-   <button class="btn alt" data-roulette>escolhe por mim 🎲</button>
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f2436" stroke="#1f4c68" stroke-width="1.4"/>
+        <path d="M8 20 L13 12 L17 17 L24 9" stroke="#16c9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="24" cy="9" r="2.2" fill="#8be7d8"/>
+      </svg>
+      <span>PRE<em>DICTA</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="#beneficios">Benefícios</a>
+      <a href="#produto">Produto</a>
+      <a href="#modelos">Modelos 3D</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#painel">Painel</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <a href="#contato" class="btn btn-primary nav-demo">Solicitar demonstração</a>
+  </nav>
+  <div class="ticker-bar ticker-mask">
+    <div class="ticker-track" id="tickerTrack"></div>
   </div>
-  <div class="stamp">🎀 wishlist aprovada pela própria aniversariante™</div>
-  <small>feito com amor, glitter imaginário e uma quantidade questionável de opções ✨</small>
- </div>
- <div class="polaroid">
-  <div class="media">🐱<img data-gif="fbXgoYN48hTTq" alt="Meme de Meninas Malvadas sobre o dia 3 de outubro"></div>
-  “que dia é hoje?” o dia de me dar presente 💅
- </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+<main id="top">
 
-<div class="toolbar"><div class="wrap">
- <div class="tools">
-  <span class="brand">🎀 central de presentes</span>
-  <input id="search" type="search" placeholder="🔎 procurar um mimo..." aria-label="Procurar presente">
-  <button class="icon" id="favOnly" aria-pressed="false" aria-label="Mostrar só favoritos">♥ <span id="favCount">0</span></button>
-  <button class="icon" id="theme" aria-label="Alternar modo balada">🪩</button>
- </div>
- <nav id="nav" aria-label="Categorias"></nav>
-</div></div>
+  <section class="hero" id="heroSection">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">manutenção preditiva industrial com IA</div>
+        <h1>Sua máquina avisa antes de<br><span class="accent">parar de funcionar.</span></h1>
+        <p class="lead">O SmartPredict monitora temperatura, vibração, pressão e umidade em tempo real e aplica Inteligência Artificial embarcada para modelar o comportamento operacional do equipamento, detectando anomalias antes que resultem em parada de produção.</p>
+        <div class="hero-ctas">
+          <a href="#contato" class="btn btn-primary">Falar com a Predicta</a>
+          <a href="#produto" class="btn btn-ghost">Conhecer o SmartPredict</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num">5</div><div class="lbl">sensores integrados</div></div>
+          <div><div class="num">24/7</div><div class="lbl">inferência contínua</div></div>
+          <div><div class="num">&lt;1s</div><div class="lbl">latência de leitura</div></div>
+        </div>
+      </div>
 
-<main class="wrap" id="catalogo">
- <div class="intro"><h2>um catálogo de possibilidades ✨</h2><p>clique nos botões para ver as referências de cada presente</p></div>
- <div id="catalog"></div>
- <p id="empty" hidden>nenhum mimo por aqui... tenta outra palavra? 🥺</p>
- <section class="end">
-  <div class="media">🎂<img data-gif="G6ojXggFcXWCs" loading="lazy" alt="Meme de Meninas Malvadas"></div>
-  <h2>obrigada por participar!</h2>
-  <p>O mais importante é o carinho — qualquer escolha feita com amor já vai deixar meu dia mais feliz. Esta lista é só para inspirar e facilitar a vida das minhas cúmplices. Vocês são incríveis! ♡</p>
-  <button class="btn" id="party">soltar confete 🎉</button>
- </section>
+      <div class="hero-visual">
+        <svg class="schematic" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagrama animado: sensores de temperatura, vibração, pressão e umidade enviam telemetria ao núcleo de Inteligência Artificial do SmartPredict, que dispara um alerta">
+          <path class="wire flow" d="M76,40 C150,40 150,120 216,148" />
+          <path class="wire flow d2" d="M76,120 C150,120 160,150 216,158" />
+          <path class="wire flow d3" d="M76,200 C150,200 160,180 216,172" />
+          <path class="wire flow d4" d="M76,280 C150,280 160,220 216,182" />
+          <path class="wire flow" d="M306,160 C360,160 370,160 404,160" />
+
+          <g class="node n1" transform="translate(58,40)">
+            <circle r="15" class="node-ring"/><circle r="5" class="node-dot"/>
+            <text x="0" y="32" text-anchor="middle" class="node-label">TEMP</text>
+          </g>
+          <g class="node n2" transform="translate(58,120)">
+            <circle r="15" class="node-ring"/><circle r="5" class="node-dot"/>
+            <text x="0" y="32" text-anchor="middle" class="node-label">VIBR</text>
+          </g>
+          <g class="node n3" transform="translate(58,200)">
+            <circle r="15" class="node-ring"/><circle r="5" class="node-dot"/>
+            <text x="0" y="32" text-anchor="middle" class="node-label">PRES</text>
+          </g>
+          <g class="node n4" transform="translate(58,280)">
+            <circle r="15" class="node-ring"/><circle r="5" class="node-dot"/>
+            <text x="0" y="32" text-anchor="middle" class="node-label">UMID</text>
+          </g>
+
+          <g transform="translate(216,110)">
+            <rect width="90" height="100" rx="10" class="chip-box"/>
+            <text x="45" y="20" text-anchor="middle" class="chip-title">EDGE AI</text>
+            <clipPath id="scopeClip"><rect x="10" y="30" width="70" height="34" rx="4"/></clipPath>
+            <rect x="10" y="30" width="70" height="34" rx="4" class="scope-bg"/>
+            <polyline points="10,48 20,40 30,54 40,36 50,50 60,42 70,56 80,44 90,52" class="scope-wave" clip-path="url(#scopeClip)"/>
+            <rect x="10" y="30" width="6" height="34" class="scope-sweep" clip-path="url(#scopeClip)"/>
+            <text x="45" y="80" text-anchor="middle" class="chip-sub">raspberry pi</text>
+          </g>
+
+          <g id="node-alert" transform="translate(420,160)">
+            <circle r="17" class="alert-ring"/>
+            <path d="M-4,-5 a4,4 0 0 1 8,0 v5 l3,4 h-14 l3,-4 z" class="alert-bell"/>
+            <circle cx="0" cy="6" r="1.6" class="alert-bell"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Recursos da plataforma">
+    <div class="wrap trust-grid">
+      <div><span class="trust-icon">◉</span><div><strong>Telemetria contínua</strong><small>Aquisição multissensorial em tempo real</small></div></div>
+      <div><span class="trust-icon">↗</span><div><strong>Detecção de anomalias por IA</strong><small>Aprendizado da linha de base operacional</small></div></div>
+      <div><span class="trust-icon">▣</span><div><strong>Histórico operacional</strong><small>Série temporal para diagnóstico e auditoria</small></div></div>
+      <div><span class="trust-icon">⚙</span><div><strong>Edge AI embarcada</strong><small>Inferência local com baixa latência</small></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad benefits" id="beneficios">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">por que smartpredict</div>
+        <h2>Mais visibilidade para a manutenção. Mais previsibilidade para a operação.</h2>
+        <p>O SmartPredict combina telemetria industrial e modelos de Inteligência Artificial para aprender o regime normal de operação de cada máquina, identificando desvios sutis antes que evoluam para falhas críticas.</p>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <span class="benefit-number">01</span>
+          <h3>Diagnóstico preditivo</h3>
+          <p>Modelos de IA aprendem a assinatura operacional do ativo e sinalizam desvios comportamentais antes da quebra.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-number">02</span>
+          <h3>Visibilidade</h3>
+          <p>Centralize indicadores de temperatura, vibração, pressão e umidade em uma única experiência.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-number">03</span>
+          <h3>Rastreabilidade</h3>
+          <p>Mantenha um histórico estruturado das leituras para apoiar análises de tendência, inspeções e planejamento.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-number">04</span>
+          <h3>Resposta imediata</h3>
+          <p>Disparo automático de notificações diante de comportamentos anômalos, reduzindo a dependência de rondas manuais.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">dor e solução</div>
+        <h2>Parada não planejada custa mais do que qualquer sensor.</h2>
+        <p>A manutenção corretiva reage depois da falha. A Predicta antecipa com Inteligência Artificial.</p>
+      </div>
+      <div class="ps-grid">
+        <div class="ps-card">
+          <h3><span class="dot red"></span>O problema</h3>
+          <ul>
+            <li>Máquinas param sem aviso, gerando prejuízo com produção parada.</li>
+            <li>Manutenção corretiva é mais cara e mais lenta que a preventiva.</li>
+            <li>Falta de dados históricos dificulta prever a vida útil dos equipamentos.</li>
+            <li>Inspeções manuais não captam variações sutis de vibração e temperatura.</li>
+          </ul>
+        </div>
+        <div class="ps-card solucao">
+          <h3><span class="dot cyan"></span>A solução SmartPredict</h3>
+          <ul>
+            <li>Sensores acoplados à máquina coletam temperatura, vibração, pressão e umidade continuamente.</li>
+            <li>Algoritmos de IA embarcados aprendem o padrão operacional e notificam anomalias antes da parada.</li>
+            <li>Histórico de leituras permite identificar tendências de degradação e planejar intervenções com antecedência.</li>
+            <li>Interface intuitiva, dispensando equipe dedicada de ciência de dados na operação diária.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad product" id="produto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">o produto</div>
+        <h2>SmartPredict: cinco sentidos e Inteligência Artificial embarcados na sua máquina.</h2>
+        <p>Um único módulo reúne aquisição de dados, inferência por IA na borda e disparo de alertas — pronto para ser instalado direto no painel do equipamento. Passe o mouse nas fichas ao lado para localizar cada sensor na placa.</p>
+      </div>
+
+      <div class="product-grid">
+        <div class="board-wrap">
+          <svg viewBox="0 0 420 380" fill="none">
+            <rect x="90" y="70" width="240" height="240" rx="14" fill="#0e2739" stroke="#1f4c68" stroke-width="2"/>
+            <rect x="112" y="92" width="196" height="196" rx="6" fill="#081620" stroke="rgba(139,231,216,0.15)"/>
+            <circle cx="140" cy="120" r="4" fill="#16c9b0" class="cpu-glow"/>
+            <circle cx="160" cy="120" r="4" fill="#16c9b0" opacity="0.5" class="cpu-glow"/>
+            <circle cx="180" cy="120" r="4" fill="#16c9b0" opacity="0.3" class="cpu-glow"/>
+            <rect x="130" y="150" width="150" height="26" rx="4" fill="#13304a" stroke="rgba(139,231,216,0.2)"/>
+            <text x="140" y="167" fill="#8be7d8" font-family="JetBrains Mono" font-size="10">AI Core · SmartPredict</text>
+            <rect x="130" y="188" width="70" height="70" rx="6" fill="#13304a" stroke="rgba(139,231,216,0.2)"/>
+            <rect x="210" y="188" width="70" height="70" rx="6" fill="#13304a" stroke="rgba(139,231,216,0.2)"/>
+
+            <g class="pin" id="pin-t1">
+              <line class="pin-line" x1="90" y1="140" x2="30" y2="90"/>
+              <circle class="pin-dot" cx="30" cy="90" r="4"/>
+              <text class="pin-label" x="6" y="76">INT</text>
+            </g>
+            <g class="pin" id="pin-vib">
+              <line class="pin-line" x1="90" y1="200" x2="24" y2="200"/>
+              <circle class="pin-dot" cx="24" cy="200" r="4"/>
+              <text class="pin-label" x="2" y="192">VIBR</text>
+            </g>
+            <g class="pin" id="pin-t2">
+              <line class="pin-line" x1="90" y1="260" x2="30" y2="300"/>
+              <circle class="pin-dot" cx="30" cy="300" r="4"/>
+              <text class="pin-label" x="8" y="322">EXT</text>
+            </g>
+            <g class="pin" id="pin-pres">
+              <line class="pin-line" x1="330" y1="140" x2="394" y2="90"/>
+              <circle class="pin-dot" cx="394" cy="90" r="4"/>
+              <text class="pin-label" x="374" y="76">PRES</text>
+            </g>
+            <g class="pin" id="pin-umid">
+              <line class="pin-line" x1="330" y1="220" x2="398" y2="220"/>
+              <circle class="pin-dot" cx="398" cy="220" r="4"/>
+              <text class="pin-label" x="374" y="240">UMID</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="sensor-specs">
+          <div class="spec-card" data-pins="pin-t1" tabindex="0">
+            <div class="tag">Sensor 01</div>
+            <h4>Temperatura interna</h4>
+            <p>Medida no núcleo da máquina, perto do ponto crítico de operação — o primeiro indicador térmico de sobrecarga.</p>
+          </div>
+          <div class="spec-card" data-pins="pin-t2" tabindex="0">
+            <div class="tag">Sensor 02</div>
+            <h4>Temperatura externa</h4>
+            <p>Referência térmica ambiental da carcaça — permite ao modelo de IA isolar falhas internas de oscilações climáticas.</p>
+          </div>
+          <div class="spec-card" data-pins="pin-vib" tabindex="0">
+            <div class="tag">Sensor 03</div>
+            <h4>Vibração</h4>
+            <p>Detecta desalinhamento, folga mecânica ou desgaste de rolamentos pela alteração da assinatura vibracional.</p>
+          </div>
+          <div class="spec-card" data-pins="pin-pres" tabindex="0">
+            <div class="tag">Sensor 04</div>
+            <h4>Pressão</h4>
+            <p>Acompanha variações que indicam vazamento, obstrução ou sobrepressão no circuito.</p>
+          </div>
+          <div class="spec-card" data-pins="pin-umid" tabindex="0">
+            <div class="tag">Sensor 05</div>
+            <h4>Umidade</h4>
+            <p>Monitora condições ambientais que aceleram oxidação, condensação e falhas elétricas.</p>
+          </div>
+          <div class="spec-card wide" data-pins="pin-t1,pin-vib,pin-t2,pin-pres,pin-umid" tabindex="0">
+            <div class="tag">Núcleo · Edge AI</div>
+            <h4>Inferência de IA embarcada em Raspberry Pi</h4>
+            <p>O modelo de Inteligência Artificial aprende a linha de base operacional diretamente no hardware local, identificando desvios e disparando alertas sem depender de conexão contínua com a nuvem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">como funciona</div>
+        <h2>Da aquisição multissensorial ao alerta preditivo, em quatro etapas.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h4>Aquisição</h4>
+          <p>Os cinco sensores capturam telemetria contínua de temperatura, vibração, pressão e umidade.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h4>Modelagem por IA</h4>
+          <p>O algoritmo embarcado processa os sinais localmente e aprende o regime normal de operação da máquina.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h4>Detecção de anomalia</h4>
+          <p>Desvios em relação ao padrão aprendido são classificados como indícios precoces de falha antes da parada.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h4>Notificação</h4>
+          <p>A equipe de manutenção recebe o alerta imediato no painel e via aplicativo ntfy para intervir de forma planejada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad panel-sec" id="painel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">painel de monitoramento</div>
+        <h2>Assim como seria o painel da sua máquina agora.</h2>
+        <p>Simulação com valores ilustrativos — no SmartPredict real, essa telemetria alimenta o modelo de IA em tempo real. Use o botão abaixo para simular uma anomalia ou ativar a varredura automática.</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="dash-top">
+          <div class="dash-title"><span style="color:var(--signal)">●</span> smartpredict://painel/maquina-04</div>
+          <div class="dash-controls">
+            <button class="btn btn-ghost btn-sm" id="autoDemoBtn" type="button">Ciclo IA: Manual</button>
+            <button class="btn btn-ghost btn-sm" id="simulateBtn" type="button">Simular pico de vibração</button>
+            <div class="status-badge" id="statusBadge"><span class="pulse-dot"></span><span id="statusText">Operação normal</span></div>
+          </div>
+        </div>
+
+        <div class="dash-telemetry-strip">
+          <div class="dash-metric"><span>ÍNDICE DE SAÚDE (IA)</span><strong id="healthScore">98.4%</strong></div>
+          <div class="dash-metric"><span>SCORE DE ANOMALIA</span><strong id="anomalyScore">0.08 σ</strong></div>
+          <div class="dash-metric"><span>NÓ DE INFERÊNCIA</span><strong>RPI-EDGE-04 · 12ms</strong></div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">
+          <div class="t-icon">!</div>
+          <div>
+            <strong>Anomalia detectada pelo modelo de IA</strong>
+            <span>Desvio vibracional acima da linha de base na Máquina 04 — notificação preditiva enviada à equipe de manutenção via aplicativo ntfy.</span>
+          </div>
+        </div>
+        <div class="sensor-grid" id="sensorGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad models-section" id="modelos">
+    <div class="wrap">
+      <div class="models-intro">
+        <div class="sec-head">
+          <div class="eyebrow">engenharia do produto / visualização técnica</div>
+          <h2>Modelos 3D e Explosão do <span style="color:var(--signal)">SmartPredict.</span></h2>
+          <p>Conjunto hexagonal em 2 andares com 4 pinos internos bem separados (2 em cada canto) no andar superior e gaveta sem fundo com laterais unidas à frente.</p>
+        </div>
+        <div class="models-count"><strong>07</strong><span>visualizações técnicas</span></div>
+      </div>
+
+      <div class="explode-stage">
+        <div class="explode-viewport">
+          <div id="explodeCanvasMount"></div>
+          <div class="exp-overlay-top">
+            <div class="exp-badge" id="expBadge">CONJUNTO HEXÁ · 0% (MONTADO)</div>
+            <div class="exp-cams">
+              <button class="exp-cam-btn active" type="button" data-exp-cam="iso">Isométrica</button>
+              <button class="exp-cam-btn" type="button" data-exp-cam="front">Frente / Abertura</button>
+              <button class="exp-cam-btn" type="button" data-exp-cam="top">Topo / Bossos</button>
+              <button class="exp-cam-btn" type="button" id="expSpinBtn">Auto-Girar</button>
+            </div>
+          </div>
+          <div class="exp-overlay-bot">
+            <span>Arraste para orbitar · Scroll para zoom · Clique na peça para explodir</span>
+            <span id="expFocusLabel">FOCO: CONJUNTO COMPLETO</span>
+          </div>
+        </div>
+
+        <aside class="exp-side">
+          <div>
+            <div class="exp-box">
+              <div class="exp-box-top">
+                <span>VISTA EXPLODIDA</span>
+                <strong id="expPctLabel">0%</strong>
+              </div>
+              <div class="exp-actions">
+                <button class="exp-act-btn active" type="button" id="expMontarBtn">Montar</button>
+                <button class="exp-act-btn" type="button" id="expExplodirBtn">Explodir</button>
+              </div>
+              <input type="range" min="0" max="100" value="0" class="exp-slider" id="expSlider" aria-label="Nível de explosão da peça">
+            </div>
+
+            <div class="exp-box">
+              <div class="exp-box-top">
+                <span>SOMBREAMENTO</span>
+                <strong id="expShadeLabel">SÓLIDO</strong>
+              </div>
+              <div class="exp-shades">
+                <button class="exp-sh-btn active" type="button" data-exp-sh="solid">Sólido</button>
+                <button class="exp-sh-btn" type="button" data-exp-sh="xray">Raio-X</button>
+                <button class="exp-sh-btn" type="button" data-exp-sh="wire">Malha</button>
+              </div>
+            </div>
+
+            <div class="exp-box" style="margin-bottom:0;">
+              <div class="exp-box-top" style="margin-bottom:6px;">
+                <span>CARREGAR ARQUIVO .STL</span>
+                <strong>THREE.JS</strong>
+              </div>
+              <input type="file" id="stlUploadInput" accept=".stl" style="width:100%; font-size:11px; color:var(--paper-dim);">
+            </div>
+          </div>
+
+          <div>
+            <div class="exp-box-top" style="margin-bottom:8px;">
+              <span>SUBCONJUNTOS (CLIQUE = EXPLODIR)</span>
+            </div>
+            <ul class="exp-parts" id="expPartsList"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="model-filters" role="group" aria-label="Filtrar modelos por conjunto">
+        <button class="model-filter" type="button" data-model-filter="all" aria-pressed="true">Todos os modelos</button>
+        <button class="model-filter" type="button" data-model-filter="hexa" aria-pressed="false">Hexá</button>
+        <button class="model-filter" type="button" data-model-filter="bme" aria-pressed="false">Sensor de temperatura</button>
+        <button class="model-filter" type="button" data-model-filter="inmp" aria-pressed="false">Sensor de som</button>
+      </div>
+
+      <div class="model-group" data-model-group="hexa">
+        <div class="model-group-head"><div><div class="eyebrow">conjunto 01</div><h3>Hexá</h3></div><p>Visualizações técnicas da estrutura principal e do compartimento de bateria.</p></div>
+        <div class="model-gallery">
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar base Hexá"><img src="assets/modelos/ESPE_BASE.png" alt="Modelo 3D da base Hexá" loading="lazy"></button><div class="model-card-info"><span class="tag">HEXÁ / BASE</span><h4>Base</h4><p>Estrutura principal do conjunto.</p></div></article>
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar gaveta de bateria Hexá"><img src="assets/modelos/ESPE_BASE2.png" alt="Modelo 3D da gaveta para bateria Hexá" loading="lazy"></button><div class="model-card-info"><span class="tag">HEXÁ / GAVETA</span><h4>Gaveta para bateria</h4><p>Peça encaixada na abertura retangular inferior.</p></div></article>
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar tampa Hexá"><img src="assets/modelos/ESPE_TAMPA.png" alt="Modelo 3D da tampa Hexá" loading="lazy"></button><div class="model-card-info"><span class="tag">HEXÁ / TAMPA</span><h4>Tampa</h4><p>Peça de fechamento superior do conjunto.</p></div></article>
+        </div>
+      </div>
+
+      <div class="model-group" data-model-group="bme">
+        <div class="model-group-head"><div><div class="eyebrow">conjunto 02</div><h3>Sensor de temperatura</h3></div><p>Modelos 3D das peças que compõem o conjunto do sensor de temperatura.</p></div>
+        <div class="model-gallery">
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar base do sensor de temperatura"><img src="assets/modelos/BME_BASE.png" alt="Modelo 3D da base do sensor de temperatura" loading="lazy"></button><div class="model-card-info"><span class="tag">SENSOR DE TEMPERATURA / BASE</span><h4>Base</h4><p>Estrutura principal do conjunto do sensor de temperatura.</p></div></article>
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar tampa do sensor de temperatura"><img src="assets/modelos/BME_TAMPA.png" alt="Modelo 3D da tampa do sensor de temperatura" loading="lazy"></button><div class="model-card-info"><span class="tag">SENSOR DE TEMPERATURA / TAMPA</span><h4>Tampa</h4><p>Peça de fechamento do conjunto do sensor de temperatura.</p></div></article>
+        </div>
+      </div>
+
+      <div class="model-group" data-model-group="inmp">
+        <div class="model-group-head"><div><div class="eyebrow">conjunto 03</div><h3>Sensor de som</h3></div><p>Modelos 3D da base e da tampa do conjunto do sensor de som.</p></div>
+        <div class="model-gallery">
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar base do sensor de som"><img src="assets/modelos/INMP_BASE.png" alt="Modelo 3D da base do sensor de som" loading="lazy"></button><div class="model-card-info"><span class="tag">SENSOR DE SOM / BASE</span><h4>Base</h4><p>Estrutura principal do conjunto do sensor de som.</p></div></article>
+          <article class="model-card"><button class="model-image-button" type="button" aria-label="Ampliar tampa do sensor de som"><img src="assets/modelos/INMP_TAMPA.png" alt="Modelo 3D da tampa do sensor de som" loading="lazy"></button><div class="model-card-info"><span class="tag">SENSOR DE SOM / TAMPA</span><h4>Tampa</h4><p>Peça de fechamento do conjunto do sensor de som.</p></div></article>
+        </div>
+      </div>
+
+      <div class="models-note"><strong>Visualização:</strong> clique em qualquer modelo para ampliar. As imagens são apresentadas em escala proporcional para facilitar a observação das peças.</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="pad team-section" id="equipe">
+    <div class="wrap">
+      <div class="team-intro">
+        <div class="sec-head">
+          <div class="eyebrow">quem desenvolveu</div>
+          <h2>Nossa Equipe</h2>
+          <p>Os profissionais responsáveis por conceber, modelar e desenvolver o SmartPredict — integrando hardware, modelos de Inteligência Artificial e engenharia de produto.</p>
+        </div>
+        <div class="team-count"><strong>04</strong><span>integrantes</span></div>
+      </div>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-avatar" aria-hidden="true"><span>AK</span><i></i></div>
+          <div class="team-body">
+            <span class="team-tag">Membro 01</span>
+            <h3>Anna Karolina Dantas dos Santos</h3>
+            <p>Equipe Predicta / SmartPredict</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar" aria-hidden="true"><span>CC</span><i></i></div>
+          <div class="team-body">
+            <span class="team-tag">Membro 02</span>
+            <h3>Christopher Costa</h3>
+            <p>Equipe Predicta / SmartPredict</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar" aria-hidden="true"><span>MB</span><i></i></div>
+          <div class="team-body">
+            <span class="team-tag">Membro 03</span>
+            <h3>Matheus Cristhian Papareli Barbosa</h3>
+            <p>Equipe Predicta / SmartPredict</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar" aria-hidden="true"><span>TO</span><i></i></div>
+          <div class="team-body">
+            <span class="team-tag">Membro 04</span>
+            <h3>Thaís de Oliveira</h3>
+            <p>Equipe Predicta / SmartPredict</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="contato">
+    <div class="wrap">
+      <div class="cta-sec">
+        <div>
+          <h2>Pronto para ver sua máquina falar antes de falhar?</h2>
+          <p>Fale com a equipe Predicta e agende uma demonstração do SmartPredict na sua operação.</p>
+        </div>
+        <form class="cta-form lead-form" id="leadForm">
+          <div class="form-row">
+            <label>Nome<input id="leadName" name="name" type="text" placeholder="Seu nome" required></label>
+            <label>Empresa<input id="leadCompany" name="company" type="text" placeholder="Nome da empresa" required></label>
+          </div>
+          <label>E-mail corporativo<input id="leadEmail" name="email" type="email" placeholder="voce@empresa.com" required></label>
+          <label>Mensagem<textarea id="leadMessage" name="message" rows="3" placeholder="Conte brevemente o que você gostaria de monitorar"></textarea></label>
+          <button class="btn btn-primary" type="submit">Solicitar demonstração</button>
+          <small>Ao enviar, seu aplicativo de e-mail será aberto com a solicitação pronta para envio.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Voltar ao topo">↑</button>
 </main>
-<footer>feito com muito <b>rosa, carinho e um pouquinho de surtinho</b> · wishlist oficial 💗<br>GIFs via GIPHY</footer>
-<a class="btn top" href="#top" aria-label="Voltar ao topo">↑</a>
 
-<dialog id="roulette" aria-labelledby="rName">
- <div id="rEmoji">🎁</div><h2 id="rName"></h2>
- <div class="actions">
-  <button class="btn" id="rGo">ver presente</button>
-  <button class="btn alt" id="rAgain">girar de novo</button>
-  <button class="btn alt" id="rClose">fechar</button>
- </div>
-</dialog>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f2436" stroke="#1f4c68" stroke-width="1.4"/>
+            <path d="M8 20 L13 12 L17 17 L24 9" stroke="#16c9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="24" cy="9" r="2.2" fill="#8be7d8"/>
+          </svg>
+          <span>PREDICTA</span>
+        </div>
+        <p class="small">Manutenção preditiva com Inteligência Artificial para operações contínuas. SmartPredict: sensores, Edge AI e alertas em um único módulo.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Produto</h5>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#produto">SmartPredict</a>
+          <a href="#modelos">Modelos 3D</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#painel">Painel</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <a href="mailto:contato@predicta.com.br">contato@predicta.com.br</a>
+          <a href="#contato">Solicitar demonstração</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> Predicta. Todos os direitos reservados.</span>
+      <span>SmartPredict — Edge AI e telemetria industrial</span>
+    </div>
+  </div>
+</footer>
 
 <script>
-/* ===== PERSONALIZE AQUI =====
-   Data do aniversário: "2027-03-15T00:00:00" (vazio = sem contagem)
-   Foto de um presente: preencha img com um link ou arquivo, ex.: "bolsa.jpg" */
-const BIRTHDAY = "";
-const TK = "https://vt.tiktok.com/";
-const YS = "https://www.ysyacessorios.com.br/produtos/";
-const PH = "https://acdn-us.mitiendanube.com/stores/001/636/425/products/";
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-const DATA = [
- {id:"beleza",nav:"💄 Beleza",title:"💄 Beleza & autocuidado",items:[
-  {n:"Necessaire",e:"👝",d:"Para organizar os itens essenciais de uma garota que claramente precisa de uma bolsinha para cada ocasião.",u:TK+"ZS9m25qbTEbrV-0kLre/",img:""}]},
- {id:"make",nav:"💋 Make",title:"💋 Maquiagem",items:[
-  {n:"Iluminador em pó",e:"✨",d:"Para entregar brilho, glow e presença por onde passar.",u:TK+"ZS9m2aexLqxLP-jVxwx/",img:""},
-  {n:"Paleta de sombras",e:"🎨",d:"Porque sempre existe uma make nova para testar.",u:"https://onelink.shein.com/65/6cl3ldjjjeo0?shc=2_RzhhOHJi8jA",img:""},
-  {n:"Máscara de cílios",e:"👁️",d:"Cílios de milhões. Olhar de milhões. Tudo de milhões.",u:TK+"ZS9m2a4mdEAJq-bh3LF/",img:""},
-  {n:"Espelho de maquiagem com LED",e:"🪞",d:"O camarim particular que toda diva merece.",u:TK+"ZS9m2a7msfXLV-Am6q5/",img:""}]},
- {id:"skin",nav:"🧴 Skincare",title:"🧴 Skincare",items:[
-  {n:"Hidratante facial",e:"🧴",d:"Pele hidratada, autoestima em dia e rotina de milhões.",u:TK+"ZS9m2mLvwqqdh-j64R9/",img:""}]},
- {id:"bolsas",nav:"👜 Bolsas",title:"👜 Bolsas & acessórios",items:[
-  {n:"Bolsa de ombro",e:"👜",d:"Uma bolsa nova nunca é “só mais uma bolsa”.",u:"https://onelink.shein.com/65/6cl4kiacqkvi?shc=2_RzhCGcZ8l13",img:""},
-  {n:"Óculos de sol",e:"🕶️",d:"Para sair no sol ou simplesmente servir beleza.",u:TK+"ZS9m2uqd5e22L-eEOfO/",img:""}]},
- {id:"joias",nav:"💍 Joias",title:"💍 Joias & bijuterias",items:[
-  {n:"Colar de infinito",e:"♾️",d:"Delicado, simbólico e cheio de significado.",free:"sem link · ideia livre ♡",img:""},
-  {n:"Colar de signo em prata",e:"♈",d:"Um detalhe personalizado para usar sempre.",u:YS+"colar-de-signo-prata/?entry_path=category&entry_category_id=19550099&utm_source=ig&utm_medium=social&utm_content=link_in_bio",img:PH+"img_3913-98778ca5b4366fc0d617561570621265-480-0.webp"},
-  {n:"Choker madrepérola olho grego",e:"🧿",d:"Prata + madrepérola + proteção = combinação linda.",u:YS+"choker-madreperola-olho-grego-prata/?entry_path=category&entry_category_id=19550099",img:PH+"50d7106a-0209-4d45-9de2-0b13fb3865a91-f31d3e37d7155e814c16802149895832-480-0.webp"},
-  {n:"Pulseira hand chain de trevo",e:"🍀",d:"Um acessório diferente e delicado.",u:YS+"hand-chain-trevo-e-ponto-de-luz-prata/?entry_path=category&entry_category_id=28973359",img:PH+"6257a8e1-fc01-436e-bd1a-35506d5de524-7d817b947436466fba17502514406996-480-0.webp"},
-  {n:"Anel olho grego cravejado",e:"💍",d:"Um toque de brilho para as mãos.",u:YS+"anel-olho-grego-cravejado-prata-1dwee/?entry_path=category&entry_category_id=19547344",img:PH+"anel-olho-grego-cravejado-prata-4-c1e8cdb8be271c14ac17870554287884-480-0.webp"},
-  {n:"Anel de nó em prata",e:"🎗️",d:"Minimalista e charmoso — daqueles que combinam com tudo.",u:YS+"anel-no-prata/?entry_path=category&entry_category_id=19547344",img:PH+"anel-no-prata-2-df041a5b1cb0c35f5717736846774226-480-0.webp"},
-  {n:"Argola click cravejada",e:"💎",d:"Um clássico que nunca decepciona.",u:YS+"argola-click-cravejada-prata/?entry_path=category&entry_category_id=19546037",img:PH+"1-20db2b77d639ef4c3517256264014215-480-0.webp"},
-  {n:"Berloques",e:"🧸",d:"Para montar algo com a sua cara.",u:"https://meli.la/1uKVc4M",img:""}]},
- {id:"sapatos",nav:"👟 Sapatos",title:"👟 Sapatos",items:[
-  {n:"Tênis",e:"👟",d:"Um tênis bonito e confortável é sempre bem-vindo.",free:"sem link · modelo livre ♡",img:""},
-  {n:"Chinelo",e:"🩴",d:"Conforto também é presente, viu?",u:"https://meli.la/21s8Sh6",img:""},
-  {n:"Crocs",e:"🐊",d:"Numeração: <b>37/38</b>. A moda é ser feliz e confortável.",u:"https://s.shopee.com.br/AUwgnIC2X3",img:""}]},
- {id:"casa",nav:"🏠 Casa",title:"🏠 Decoração para casa",items:[
-  {n:"Porta-retrato",e:"🖼️",d:"Para guardar uma memória bonita em um cantinho especial.",u:TK+"ZS9mjATvtFyXj-xUQJB/",img:""},
-  {n:"Vasos",e:"🪴",d:"Um detalhe fofo para deixar qualquer espaço mais bonito.",u:TK+"ZS9mjDNJSnPP2-xBrKl/",img:""}]},
- {id:"tech",nav:"📱 Tech",title:"📱 Acessórios para celular & Kindle",items:[
-  {n:"Capinha",e:"📱",d:"Porque proteger o celular também pode ser uma questão de estilo.",u:"https://s.shopee.com.br/AAJqPexscH?share_channel_code=1",img:""}]},
- {id:"doces",nav:"🍫 Doces",title:"🍫 Comidas & doces",items:[
-  {n:"Caixa de chocolates",e:"🍫",d:"Não tem erro. Chocolate é uma linguagem universal de amor.",free:"ideia livre · surpreenda ♡",img:""}]},
- {id:"bebidas",nav:"🥂 Bebidas",title:"🥂 Bebidas",items:[
-  {n:"Garrafa térmica",e:"🥤",d:"Cores desejadas: <b>pink com branco</b> ou <b>verde com branco</b>.",u:TK+"ZS9mjUTMAo2dL-6TrLC/",img:""}]}
-];
+  const sensors = [
+    { key:'t1',   label:'Temperatura interna', unit:'°C',  value:42.6,  min:35,    max:55,   warnAt:52,   decimals:1, history:[] },
+    { key:'t2',   label:'Temperatura externa', unit:'°C',  value:39.8,  min:33,    max:53,   warnAt:50,   decimals:1, history:[] },
+    { key:'vib',  label:'Vibração',      unit:'g',   value:0.021, min:0.005, max:0.09, warnAt:0.07, decimals:3, history:[] },
+    { key:'pres', label:'Pressão',       unit:'bar', value:1.013, min:0.85,  max:1.35, warnAt:1.28, decimals:3, history:[] },
+    { key:'umid', label:'Umidade',       unit:'%',   value:48,    min:30,    max:75,   warnAt:70,   decimals:0, history:[] },
+  ];
+  let spike = null;
+  let autoCycle = false;
+  let cycleCounter = 0;
 
-/* Memes: aparecem depois da categoria indicada em "after" */
-const MEMES = [
- {after:"make",g:"rjd3dCtib84ak",e:"💄",t:"“mas você já tem um monte de maquiagem”",d:"ter maquiagem e ter ESSA maquiagem são coisas completamente diferentes"},
- {after:"bolsas",g:"NYEAFHB94PZQI",e:"👜",t:"“outra bolsa??”",d:"não aceito esse tipo de pergunta no meu aniversário"},
- {after:"sapatos",g:"5G98t8QjqBLK8",e:"👟",t:"eu tentando fazer “crocs é chique” acontecer",d:"vai acontecer sim. numeração 37/38, anota aí"},
- {after:"tech",g:"N1FzAKCUfsZqM",e:"📱",t:"minha capinha atual pedindo aposentadoria",d:"ela já serviu muito. ajudem a coitada"},
- {after:"doces",g:"qEeVz4TkXAkIU",e:"🍫",t:"“não sabia o que dar, então trouxe chocolate”",d:"amiga, você sabia exatamente o que estava fazendo"},
- {after:"beleza",g:"BYO2Io5fRvGMmaO1Af",e:"👀💅",t:"“imagina, não precisa me dar nada...”",d:"eu, humildemente, disponibilizando um site inteiro com sugestões clicáveis"},
- {after:"skin",g:"Kxcy5GLUENWvgZ45OJ",e:"🧮",t:"você calculando qual presente combina mais comigo",d:"dica: a resposta certa é “todos”"},
- {after:"joias",g:"3oKIP8C9nC0L26OzWo",e:"💍🫦",t:"“é só um acessório”",d:"o acessório em questão: vai ser usado todos os dias e tratado como patrimônio histórico"},
- {after:"casa",g:"xUA7b17osqXImEFJKM",e:"👛",t:"acertar meu presente? what, like it's hard?",d:"tem link, tem foto e tem até sorteio. confio no seu potencial"},
- {after:"bebidas",g:"fpxV0RksqTp2Jd2eKR",e:"🛍️🛒💨",t:"POV: você abriu a wishlist “só para dar uma olhadinha”",d:"e agora está considerando comprar três presentes porque todos são perfeitos"}
-];
-
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const gif = id => `https://media.giphy.com/media/${id}/giphy.gif`;
-const attr = s => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const store = {
- get(k,f){try{return JSON.parse(localStorage.getItem(k)) ?? f}catch{return f}},
- set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-};
-const favs = new Set(store.get("wl-favs",[])), given = new Set(store.get("wl-given",[]));
-const all = DATA.flatMap(c => c.items);
-
-const card = p => `<article class="item" data-name="${attr(p.n)}">
- <button class="fav" aria-label="Favoritar ${attr(p.n)}"></button>
- <div class="media"><span>${p.e}</span>${p.img ? `<img src="${attr(p.img)}" alt="${attr(p.n)}" loading="lazy" referrerpolicy="no-referrer">` : ""}</div>
- <div class="body"><h3>${p.n}</h3><p>${p.d}</p><div class="links">
- ${p.u ? `<a class="link" href="${attr(p.u)}" target="_blank" rel="noopener">${p.u.startsWith(TK) ? "ver inspiração" : "ver produto"} ↗</a>` : `<span class="link free">${p.free}</span>`}
- <button class="give"></button></div></div></article>`;
-const meme = m => `<div class="meme"><div class="media">${m.e}<img src="${gif(m.g)}" alt="GIF de meme" loading="lazy" referrerpolicy="no-referrer"></div><div><strong>${m.t}</strong><p>${m.d}</p></div></div>`;
-
-$("#nav").innerHTML = DATA.map(c => `<a href="#${c.id}">${c.nav}</a>`).join("");
-$("#catalog").innerHTML = DATA.map(c => `<section class="category" id="${c.id}"><h2>${c.title}</h2><div class="grid">${c.items.map(card).join("")}</div></section>` + MEMES.filter(m => m.after === c.id).map(meme).join("")).join("");
-$("#marquee").textContent = "🎀 presente perfeito ✦ 💅 zero pressão (mentira) ✦ 🪩 modo diva ativado ✦ 🎂 aniversário não é um dia, é uma temporada ✦ ".repeat(4);
-$$("[data-gif]").forEach(i => {i.referrerPolicy = "no-referrer"; i.src = gif(i.dataset.gif)});
-/* Se uma imagem falhar, ela some e fica o emoji */
-$$(".media img").forEach(i => {
- i.addEventListener("error", () => i.remove());
- if (i.complete && i.src && !i.naturalWidth && i.loading !== "lazy") i.remove();
-});
-
-function paint(){
- $$(".item").forEach(c => {
-  const f = favs.has(c.dataset.name), g = given.has(c.dataset.name);
-  c.querySelector(".fav").textContent = f ? "♥" : "♡";
-  c.querySelector(".fav").setAttribute("aria-pressed", f);
-  c.classList.toggle("given", g);
-  c.querySelector(".give").textContent = g ? "✓ você vai dar este" : "vou dar este 🤫";
- });
- $("#favCount").textContent = favs.size;
-}
-function filter(){
- const q = norm($("#search").value.trim()), only = $("#favOnly").getAttribute("aria-pressed") === "true";
- let total = 0;
- $$(".category").forEach(s => {
-  let n = 0;
-  s.querySelectorAll(".item").forEach(c => {
-   const ok = norm(s.querySelector("h2").textContent + " " + c.querySelector(".body").textContent).includes(q) && (!only || favs.has(c.dataset.name));
-   c.hidden = !ok; if (ok) n++;
-  });
-  s.hidden = !n; total += n;
- });
- $$(".meme").forEach(m => m.hidden = !!q || only);
- $("#empty").hidden = total > 0;
-}
-$("#search").addEventListener("input", filter);
-$("#favOnly").onclick = e => {
- const b = e.currentTarget;
- b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); filter();
-};
-$("#catalog").addEventListener("click", e => {
- const c = e.target.closest(".item"); if (!c) return;
- const n = c.dataset.name;
- if (e.target.closest(".fav")) {
-  favs.has(n) ? favs.delete(n) : favs.add(n);
-  store.set("wl-favs",[...favs]); paint(); filter();
- }
- if (e.target.closest(".give")) {
-  if (given.has(n)) given.delete(n);
-  else {
-   given.add(n); confetti();
-   if (confirm("Avisar as amigas no WhatsApp para ninguém repetir? (não manda para a aniversariante! 🤫)"))
-    window.open("https://wa.me/?text=" + encodeURIComponent(`🤫 Operação presente perfeito: eu vou dar "${n}"! Escolham outro 💗`), "_blank", "noopener");
+  function step(s){
+    const range = s.max - s.min;
+    if (spike && spike.key === s.key && Date.now() < spike.until){
+      s.value += (spike.target - s.value) * 0.35;
+    } else {
+      const delta = (Math.random() - 0.5) * range * 0.06;
+      s.value = Math.min(s.max, Math.max(s.min, s.value + delta));
+    }
+    s.value = Math.min(s.max, Math.max(s.min, s.value));
+    s.history.push(s.value);
+    if (s.history.length > 24) s.history.shift();
   }
-  store.set("wl-given",[...given]); paint();
- }
-});
 
-/* Cartões 3D */
-if (matchMedia("(hover:hover) and (pointer:fine)").matches && !calm) $$(".item").forEach(c => {
- c.addEventListener("pointermove", e => {
-  const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
-  c.style.setProperty("--x", x*100+"%"); c.style.setProperty("--y", y*100+"%");
-  c.style.transform = `perspective(800px) rotateX(${(.5-y)*9}deg) rotateY(${(x-.5)*9}deg) translateY(-5px)`;
- });
- c.addEventListener("pointerleave", () => c.style.transform = "");
-});
+  function normalize(history, min, max){
+    return history.map((v, i) => {
+      const x = (i / Math.max(1, history.length - 1)) * 100;
+      const y = 24 - ((v - min) / (max - min)) * 21 - 1;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  }
 
-/* Modo balada */
-function setTheme(t){document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀️" : "🪩"; store.set("wl-theme",t)}
-setTheme(store.get("wl-theme","light"));
-$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  const tickerTrack = document.getElementById('tickerTrack');
+  function tickerRow(){
+    const frag = document.createDocumentFragment();
+    sensors.forEach(s => {
+      const el = document.createElement('span');
+      el.className = 'ticker-item';
+      el.innerHTML = `<b class="tick-${s.key}">${s.value.toFixed(s.decimals)}${s.unit}</b>${s.label}`;
+      frag.appendChild(el);
+      const sep = document.createElement('span');
+      sep.className = 'ticker-item sep';
+      sep.textContent = '/';
+      frag.appendChild(sep);
+    });
+    const statusEl = document.createElement('span');
+    statusEl.className = 'ticker-item';
+    statusEl.innerHTML = 'Status <b class="tick-status">operação normal</b>';
+    frag.appendChild(statusEl);
+    const sep2 = document.createElement('span');
+    sep2.className = 'ticker-item sep';
+    sep2.textContent = '/';
+    frag.appendChild(sep2);
+    return frag;
+  }
+  tickerTrack.appendChild(tickerRow());
+  tickerTrack.appendChild(tickerRow());
 
-/* Roleta */
-let chosen, timer;
-function spin(){
- clearInterval(timer);
- const free = all.filter(p => !given.has(p.n)), pool = free.length ? free : all;
- let k = 0; $("#rGo").disabled = true;
- const step = () => {
-  chosen = pool[Math.floor(Math.random()*pool.length)];
-  $("#rEmoji").textContent = chosen.e; $("#rName").textContent = chosen.n;
-  if (++k >= (calm ? 1 : 20)) {clearInterval(timer); $("#rGo").disabled = false; confetti()}
- };
- timer = setInterval(step, 85);
-}
-$("[data-roulette]").onclick = () => {$("#roulette").showModal(); spin()};
-$("#rAgain").onclick = spin;
-$("#rClose").onclick = () => $("#roulette").close();
-$("#roulette").addEventListener("close", () => clearInterval(timer));
-$("#rGo").onclick = () => {
- $("#roulette").close(); $("#search").value = ""; $("#favOnly").setAttribute("aria-pressed","false"); filter();
- $$(".item").find(c => c.dataset.name === chosen.n).scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});
-};
+  const grid = document.getElementById('sensorGrid');
+  function makeCard(s){
+    const card = document.createElement('div');
+    card.className = 'sensor-card';
+    card.id = 'card-' + s.key;
+    const threshPct = ((s.warnAt - s.min) / (s.max - s.min)) * 100;
+    card.innerHTML = `
+      <div class="s-top"><span class="s-label">${s.label}</span><span class="s-dot"></span></div>
+      <div class="s-value" id="val-${s.key}">${s.value.toFixed(s.decimals)}<span class="unit">${s.unit}</span></div>
+      <div class="s-track"><div class="s-fill" id="fill-${s.key}"></div><div class="s-threshold" style="left:${threshPct}%"></div></div>
+      <svg class="s-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline id="spark-${s.key}" points=""/></svg>
+    `;
+    return card;
+  }
+  sensors.forEach(s => grid.appendChild(makeCard(s)));
 
-/* Confete */
-const cv = $("#confetti"), cx = cv.getContext("2d"); let bits = [], running = false;
-function confetti(){
- if (calm) return;
- cv.width = innerWidth; cv.height = innerHeight;
- for (let i=0;i<130;i++) bits.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*19,vy:-Math.random()*17-4,s:Math.random()*8+5,r:Math.random()*6,c:["#ff4f9f","#ffb3d4","#b277ff","#ffd166","#fff"][i%5]});
- if (!running) {running = true; requestAnimationFrame(draw)}
-}
-function draw(){
- cx.clearRect(0,0,cv.width,cv.height);
- bits.forEach(b => {
-  b.x += b.vx; b.y += b.vy; b.vy += .38; b.vx *= .99; b.r += .14;
-  cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); cx.restore();
- });
- bits = bits.filter(b => b.y < cv.height+20);
- if (bits.length) requestAnimationFrame(draw); else running = false;
-}
-$("#party").onclick = confetti;
+  const statusBadge = document.getElementById('statusBadge');
+  const statusText = document.getElementById('statusText');
+  const toast = document.getElementById('toast');
+  const alertNode = document.getElementById('node-alert');
+  const healthScoreEl = document.getElementById('healthScore');
+  const anomalyScoreEl = document.getElementById('anomalyScore');
+  let toastCooldown = false;
 
-/* Progresso e categoria ativa */
-addEventListener("scroll", () => {
- const h = document.documentElement.scrollHeight-innerHeight;
- $("#progress").style.transform = `scaleX(${h > 0 ? scrollY/h : 0})`;
-},{passive:true});
-const spy = new IntersectionObserver(es => es.forEach(e => {
- if (e.isIntersecting) $$("#nav a").forEach(a => a.classList.toggle("on", a.hash === "#"+e.target.id));
-}),{rootMargin:"-25% 0px -65%"});
-$$(".category").forEach(s => spy.observe(s));
+  function showToast(){
+    if (toastCooldown) return;
+    toastCooldown = true;
+    toast.classList.add('show');
+    if (alertNode){
+      alertNode.classList.add('armed');
+      setTimeout(() => alertNode.classList.remove('armed'), 2200);
+    }
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => { toastCooldown = false; }, 4000);
+    }, 4500);
+  }
 
-/* Contagem regressiva */
-const target = new Date(BIRTHDAY).getTime();
-if (BIRTHDAY && !isNaN(target)) {
- const box = $("#count"); box.hidden = false;
- const tick = () => {
-  const s = Math.max(0,Math.floor((target-Date.now())/1000));
-  box.innerHTML = s ? [[Math.floor(s/86400),"dias"],[Math.floor(s/3600)%24,"horas"],[Math.floor(s/60)%60,"min"],[s%60,"seg"]].map(([n,l]) => `<div><b>${n}</b>${l}</div>`).join("") : "<div><b>🎂</b>chegou o dia!</div>";
- };
- tick(); setInterval(tick,1000);
-}
-paint();
+  function tick(){
+    cycleCounter++;
+    if (autoCycle && !spike && cycleCounter % 8 === 0){
+      spike = { key:'vib', target:0.085, until: Date.now() + 4500 };
+    }
+
+    let anyWarn = false;
+    let maxRatio = 0;
+    sensors.forEach(s => {
+      step(s);
+      const isWarn = s.value >= s.warnAt;
+      if (isWarn) anyWarn = true;
+      const ratio = Math.max(0, (s.value - s.min) / (s.max - s.min));
+      if (ratio > maxRatio) maxRatio = ratio;
+
+      const valEl = document.getElementById('val-' + s.key);
+      const fillEl = document.getElementById('fill-' + s.key);
+      const sparkEl = document.getElementById('spark-' + s.key);
+      const cardEl = document.getElementById('card-' + s.key);
+      const pct = Math.min(100, Math.max(0, ratio * 100));
+
+      if (valEl) valEl.innerHTML = `${s.value.toFixed(s.decimals)}<span class="unit">${s.unit}</span>`;
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (sparkEl) sparkEl.setAttribute('points', normalize(s.history, s.min, s.max));
+      if (cardEl) cardEl.classList.toggle('warn', isWarn);
+
+      document.querySelectorAll('.tick-' + s.key).forEach(el => {
+        el.textContent = s.value.toFixed(s.decimals) + s.unit;
+      });
+    });
+
+    const anomVal = anyWarn ? (2.8 + maxRatio * 1.4).toFixed(2) : (0.06 + maxRatio * 0.25).toFixed(2);
+    const healthVal = anyWarn ? Math.max(61.0, 84.0 - maxRatio * 18).toFixed(1) : Math.min(99.6, 99.1 - maxRatio * 1.5).toFixed(1);
+    if (anomalyScoreEl){
+      anomalyScoreEl.textContent = `${anomVal} σ`;
+      anomalyScoreEl.classList.toggle('warn', anyWarn);
+    }
+    if (healthScoreEl){
+      healthScoreEl.textContent = `${healthVal}%`;
+      healthScoreEl.classList.toggle('warn', anyWarn);
+    }
+
+    if (anyWarn){
+      statusBadge.classList.add('warn');
+      statusText.textContent = 'IA: anomalia detectada';
+      showToast();
+    } else {
+      statusBadge.classList.remove('warn');
+      statusText.textContent = 'Operação normal';
+    }
+    document.querySelectorAll('.tick-status').forEach(el => {
+      el.textContent = anyWarn ? 'anomalia detectada (IA)' : 'operação normal';
+      el.classList.toggle('warn-text', anyWarn);
+    });
+  }
+
+  sensors.forEach(s => { for (let i=0;i<12;i++) step(s); });
+  tick();
+  setInterval(tick, reduceMotion ? 4000 : 1800);
+
+  const simulateBtn = document.getElementById('simulateBtn');
+  simulateBtn.addEventListener('click', () => {
+    simulateBtn.disabled = true;
+    spike = { key:'vib', target:0.085, until: Date.now() + 5000 };
+    setTimeout(() => { spike = null; }, 5000);
+    setTimeout(() => { simulateBtn.disabled = false; }, 9000);
+  });
+
+  const autoDemoBtn = document.getElementById('autoDemoBtn');
+  if (autoDemoBtn){
+    autoDemoBtn.addEventListener('click', () => {
+      autoCycle = !autoCycle;
+      autoDemoBtn.classList.toggle('active-mode', autoCycle);
+      autoDemoBtn.textContent = autoCycle ? 'Ciclo IA: Auto' : 'Ciclo IA: Manual';
+    });
+  }
+
+  document.querySelectorAll('.spec-card').forEach(card => {
+    const pinIds = (card.dataset.pins || '').split(',').filter(Boolean);
+    const activate = () => pinIds.forEach(id => document.getElementById(id)?.classList.add('active'));
+    const deactivate = () => pinIds.forEach(id => document.getElementById(id)?.classList.remove('active'));
+    card.addEventListener('mouseenter', activate);
+    card.addEventListener('mouseleave', deactivate);
+    card.addEventListener('focus', activate);
+    card.addEventListener('blur', deactivate);
+  });
+
+  if (!reduceMotion && window.matchMedia('(pointer:fine)').matches){
+    const hero = document.getElementById('heroSection');
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const header = document.querySelector('header');
+  if (menuToggle && header) {
+    menuToggle.addEventListener('click', () => {
+      const open = header.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      header.classList.remove('mobile-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+  }
+
+  const backTop = document.getElementById('backTop');
+  if (backTop) {
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 650), {passive:true});
+    backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  }
+
+  const leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    leadForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const company = document.getElementById('leadCompany').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const message = document.getElementById('leadMessage').value.trim() || 'Gostaria de conhecer o SmartPredict.';
+      const subject = encodeURIComponent('Solicitação de demonstração — SmartPredict');
+      /* corrigido: quebras de linha reais (\n) antes de codificar, em vez de %0A duplamente codificado */
+      const body = encodeURIComponent(
+        'Olá, Predicta!\n\n' +
+        `Meu nome é ${name}.\n` +
+        `Empresa: ${company}.\n` +
+        `E-mail: ${email}.\n\n` +
+        `${message}\n\n` +
+        'Gostaria de agendar uma demonstração.'
+      );
+      window.location.href = `mailto:contato@predicta.com.br?subject=${subject}&body=${body}`;
+    });
+  }
 </script>
+
+<!-- Peça de Explosão 3D: 2 pinos bem separados em um canto + 2 bem separados no outro canto + gaveta sem fundo com laterais encostadas na frente -->
+<script>
+(() => {
+  const mount = document.getElementById('explodeCanvasMount');
+  if (!mount || typeof THREE === 'undefined') return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, mount.clientWidth / mount.clientHeight, 0.1, 100);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(mount.clientWidth, mount.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+  mount.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0x8be7d8, 0.85));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+  keyLight.position.set(5, 8, 7);
+  scene.add(keyLight);
+  const rimLight = new THREE.PointLight(0x16c9b0, 1.5, 16);
+  rimLight.position.set(-4, 3, 5);
+  scene.add(rimLight);
+
+  const grid = new THREE.GridHelper(8, 16, 0x16c9b0, 0x13304a);
+  grid.position.y = -1.65;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.25;
+  scene.add(grid);
+
+  const assembly = new THREE.Group();
+  const stlGroup = new THREE.Group();
+  const guideGroup = new THREE.Group();
+  scene.add(assembly, stlGroup, guideGroup);
+
+  function makeMat(hex, em = 0x000000){
+    return new THREE.MeshStandardMaterial({ color: hex, emissive: em, metalness: 0.2, roughness: 0.36 });
+  }
+  function wireOverlay(mesh, col = 0x081620){
+    const edges = new THREE.EdgesGeometry(mesh.geometry, 25);
+    mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.65 })));
+  }
+
+  function hexAlignedShape(r){
+    const sh = new THREE.Shape();
+    for (let i = 0; i < 6; i++){
+      const a = (Math.PI / 3) * i + Math.PI / 6;
+      const x = Math.sin(a) * r;
+      const y = -Math.cos(a) * r;
+      if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
+    }
+    sh.closePath();
+    return sh;
+  }
+
+  const R_OUT = 1.42;
+  const R_IN = 1.22;
+  const APOTHEM_OUT = R_OUT * Math.cos(Math.PI / 6);
+  const APOTHEM_IN  = R_IN  * Math.cos(Math.PI / 6);
+  const WALL_THICK  = APOTHEM_OUT - APOTHEM_IN;
+  const FRONT_Z     = APOTHEM_IN + WALL_THICK * 0.5;
+  const SIDE_LEN    = R_OUT;
+
+  // 1. Caixa Hexagonal em 2 andares
+  const caixaGrp = new THREE.Group();
+
+  // Piso inferior
+  const floorGeo = new THREE.ExtrudeGeometry(hexAlignedShape(R_OUT), { depth: 0.14, bevelEnabled: false });
+  floorGeo.rotateX(-Math.PI / 2);
+  const floorMesh = new THREE.Mesh(floorGeo, makeMat(0xcbd5dc));
+  floorMesh.position.y = -0.68;
+  wireOverlay(floorMesh);
+  caixaGrp.add(floorMesh);
+
+  // Piso intermediário ("chão" separando o andar inferior da gaveta e o andar superior)
+  const midFloorGeo = new THREE.ExtrudeGeometry(hexAlignedShape(R_IN + 0.02), { depth: 0.08, bevelEnabled: false });
+  midFloorGeo.rotateX(-Math.PI / 2);
+  const midFloorMesh = new THREE.Mesh(midFloorGeo, makeMat(0xc3cfd6));
+  midFloorMesh.position.y = -0.14;
+  wireOverlay(midFloorMesh);
+  caixaGrp.add(midFloorMesh);
+
+  for (let k = 0; k < 6; k++){
+    const rotY = (Math.PI / 3) * k;
+    const faceGrp = new THREE.Group();
+    faceGrp.rotation.y = rotY;
+
+    const upperWall = new THREE.Mesh(new THREE.BoxGeometry(SIDE_LEN + 0.01, 0.82, WALL_THICK), makeMat(0xdbe4e8));
+    upperWall.position.set(0, 0.27, FRONT_Z);
+    wireOverlay(upperWall);
+    faceGrp.add(upperWall);
+
+    if (k === 0){
+      const pilL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.40, WALL_THICK), makeMat(0xdbe4e8));
+      pilL.position.set(-0.55, -0.34, FRONT_Z);
+      wireOverlay(pilL);
+
+      const pilR = pilL.clone();
+      pilR.position.x = 0.55;
+
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.06, WALL_THICK), makeMat(0xdbe4e8));
+      sill.position.set(0, -0.51, FRONT_Z);
+      wireOverlay(sill);
+
+      const keyHole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, WALL_THICK + 0.03, 20), makeMat(0x050c12));
+      keyHole.rotation.x = Math.PI / 2;
+      keyHole.position.set(0, 0.10, FRONT_Z);
+
+      const keySlot = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.44, WALL_THICK + 0.03), makeMat(0x050c12));
+      keySlot.position.set(0, 0.46, FRONT_Z);
+
+      faceGrp.add(pilL, pilR, sill, keyHole, keySlot);
+    } else {
+      const lowerWall = new THREE.Mesh(new THREE.BoxGeometry(SIDE_LEN + 0.01, 0.40, WALL_THICK), makeMat(0xdbe4e8));
+      lowerWall.position.set(0, -0.34, FRONT_Z);
+      wireOverlay(lowerWall);
+      faceGrp.add(lowerWall);
+
+      if (k === 1 || k === 5){
+        for (let s = -1.5; s <= 1.5; s += 1){
+          const slit = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.34, WALL_THICK + 0.02), makeMat(0x050c12));
+          slit.position.set(s * 0.19, 0.02, FRONT_Z);
+          slit.rotation.z = -0.25;
+          faceGrp.add(slit);
+        }
+      }
+    }
+
+    caixaGrp.add(faceGrp);
+  }
+
+  // 6 colunas/bossos nos vértices do hexágono
+  for (let i = 0; i < 6; i++){
+    const a = (Math.PI / 3) * i + Math.PI / 6;
+    const bx = Math.sin(a) * 1.12;
+    const bz = Math.cos(a) * 1.12;
+    const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.22, 16), makeMat(0xdbe4e8));
+    boss.position.set(bx, 0.07, bz);
+    wireOverlay(boss);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.24, 12), makeMat(0x1f2d3a));
+    hole.position.set(bx, 0.07, bz);
+    caixaGrp.add(boss, hole);
+  }
+
+  // 4 pinos/bossos internos bem separados: 2 em um canto e 2 no outro canto
+  const innerPins = [
+    [-0.58, -0.34],
+    [-0.58,  0.34],
+    [ 0.58, -0.34],
+    [ 0.58,  0.34]
+  ];
+  for (const [sx, sz] of innerPins){
+    const ib = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.36, 16), makeMat(0xdbe4e8));
+    ib.position.set(sx, 0.12, sz);
+    wireOverlay(ib);
+    const ih = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.38, 12), makeMat(0x1f2d3a));
+    ih.position.set(sx, 0.12, sz);
+    caixaGrp.add(ib, ih);
+  }
+  assembly.add(caixaGrp);
+
+  // 2. Gaveta sem fundo, com laterais unidas diretamente à frente
+  const gavetaGrp = new THREE.Group();
+  const DRAWER_Y = -0.32;
+  const wallH = 0.28;
+  const wallT = 0.04;
+  const boxW = 0.74;
+  const frontZPos = APOTHEM_OUT + 0.01;
+  const backZPos = APOTHEM_IN - 0.54;
+  const boxD = frontZPos - backZPos;
+  const centerZ = (frontZPos + backZPos) * 0.5;
+
+  const sideL = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, boxD), makeMat(0x8be7d8, 0x062925));
+  sideL.position.set(-boxW * 0.5 + wallT * 0.5, DRAWER_Y, centerZ);
+  wireOverlay(sideL, 0x081620);
+
+  const sideR = sideL.clone();
+  sideR.position.x = boxW * 0.5 - wallT * 0.5;
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(boxW, wallH, wallT), makeMat(0x8be7d8, 0x062925));
+  backWall.position.set(0, DRAWER_Y, backZPos + wallT * 0.5);
+  wireOverlay(backWall, 0x081620);
+
+  const drawerFace = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.30, 0.05), makeMat(0x16c9b0, 0x052420));
+  drawerFace.position.set(0, DRAWER_Y, frontZPos);
+  wireOverlay(drawerFace, 0x081620);
+
+  const drawerLip = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.07, 0.12), makeMat(0xe7f1ef));
+  drawerLip.position.set(0, DRAWER_Y + 0.01, frontZPos + 0.06);
+  wireOverlay(drawerLip, 0x081620);
+
+  gavetaGrp.add(sideL, sideR, backWall, drawerFace, drawerLip);
+  assembly.add(gavetaGrp);
+
+  // 3. Tampa Superior Hexagonal alinhada ao eixo do conjunto, com 5 fendas retas e 6 anéis nos vértices
+  const tampaGrp = new THREE.Group();
+  const lidShape = hexAlignedShape(R_OUT);
+  for (let i = -2; i <= 2; i++){
+    const sl = new THREE.Path();
+    const x0 = i * 0.26 - 0.055;
+    const x1 = i * 0.26 + 0.055;
+    const halfLen = 0.68 - Math.abs(i) * 0.08;
+    sl.moveTo(x0, -halfLen);
+    sl.lineTo(x1, -halfLen);
+    sl.lineTo(x1, halfLen);
+    sl.lineTo(x0, halfLen);
+    sl.closePath();
+    lidShape.holes.push(sl);
+  }
+  const lidGeo = new THREE.ExtrudeGeometry(lidShape, { depth: 0.13, bevelEnabled: false });
+  lidGeo.rotateX(-Math.PI / 2);
+  const lidMesh = new THREE.Mesh(lidGeo, makeMat(0x16c9b0, 0x042622));
+  lidMesh.position.y = 0.68;
+  wireOverlay(lidMesh, 0x081620);
+  tampaGrp.add(lidMesh);
+
+  for (let i = 0; i < 6; i++){
+    const a = (Math.PI / 3) * i + Math.PI / 6;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.02, 10, 20), makeMat(0xe7f1ef));
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(Math.sin(a) * 1.12, 0.82, Math.cos(a) * 1.12);
+    tampaGrp.add(ring);
+  }
+  assembly.add(tampaGrp);
+
+  // Linhas de eixo técnico de explosão
+  function makeAxisLine(p1, p2, hex){
+    const geo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(...p1),
+      new THREE.Vector3(...p2)
+    ]);
+    const mat = new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: 0.45 });
+    return new THREE.Line(geo, mat);
+  }
+  const gavetaAxis = makeAxisLine([0, DRAWER_Y, centerZ], [0, DRAWER_Y, centerZ + 1.35], 0x8be7d8);
+  const tampaAxis  = makeAxisLine([0, 0.74, 0], [0, 0.74 + 1.35, 0], 0x16c9b0);
+  guideGroup.add(gavetaAxis, tampaAxis);
+
+  const partsSpec = [
+    { id:'caixa',  grp:caixaGrp,  name:'Caixa 2 Andares',  spec:'2 pinos/canto (4)',   col:'#dbe4e8', exp:[0, 0, 0] },
+    { id:'gaveta', grp:gavetaGrp, name:'Gaveta Sem Fundo', spec:'Laterais na frente',  col:'#8be7d8', exp:[0, 0, 1.35] },
+    { id:'tampa',  grp:tampaGrp,  name:'Tampa 5 Fendas',   spec:'Fechamento 2º andar', col:'#16c9b0', exp:[0, 1.35, 0] }
+  ];
+
+  const listEl = document.getElementById('expPartsList');
+  const focusEl = document.getElementById('expFocusLabel');
+  let hoverId = null, shade = 'solid', expTarget = 0, expNow = 0, autoSpin = false;
+
+  function insideGroup(obj, grp){
+    let p = obj;
+    while (p){ if (p === grp) return true; p = p.parent; }
+    return false;
+  }
+
+  function syncPartListHighlight(){
+    listEl.querySelectorAll('.exp-part-item').forEach(li => {
+      li.classList.toggle('highlighted', li.dataset.partId === hoverId);
+    });
+    const activePart = partsSpec.find(x => x.id === hoverId);
+    if (focusEl){
+      focusEl.textContent = activePart ? `FOCO: ${activePart.name.toUpperCase()}` : 'FOCO: CONJUNTO COMPLETO';
+    }
+  }
+
+  function applyShade(){
+    assembly.traverse(m => {
+      if (!m.isMesh) return;
+      const part = partsSpec.find(x => x.id === hoverId);
+      const hi = part && insideGroup(m, part.grp);
+      m.material.wireframe = (shade === 'wire');
+      if (shade === 'xray'){
+        m.material.transparent = true;
+        m.material.opacity = hi ? 0.92 : 0.25;
+      } else {
+        m.material.transparent = false;
+        m.material.opacity = 1;
+      }
+    });
+    syncPartListHighlight();
+  }
+
+  partsSpec.forEach(pt => {
+    const li = document.createElement('li');
+    li.className = 'exp-part-item';
+    li.dataset.partId = pt.id;
+    li.innerHTML = `<span><i class="exp-part-dot" style="background:${pt.col}"></i>${pt.name}</span><span class="exp-part-spec">${pt.spec}</span>`;
+    li.addEventListener('mouseenter', () => { hoverId = pt.id; applyShade(); });
+    li.addEventListener('mouseleave', () => { hoverId = null; applyShade(); });
+    li.addEventListener('click', () => setExplode(expTarget < 0.5 ? 100 : 0));
+    listEl.appendChild(li);
+  });
+
+  const slider = document.getElementById('expSlider');
+  const pctLabel = document.getElementById('expPctLabel');
+  const badge = document.getElementById('expBadge');
+  const btnMontar = document.getElementById('expMontarBtn');
+  const btnExplodir = document.getElementById('expExplodirBtn');
+
+  function setExplode(pct){
+    expTarget = pct / 100;
+    slider.value = pct;
+    pctLabel.textContent = `${pct}%`;
+    badge.textContent = pct > 0 ? `CONJUNTO HEXÁ · ${pct}% (EXPLODIDO)` : 'CONJUNTO HEXÁ · 0% (MONTADO)';
+    btnMontar.classList.toggle('active', pct === 0);
+    btnExplodir.classList.toggle('active', pct > 0);
+  }
+
+  slider.addEventListener('input', e => setExplode(Number(e.target.value)));
+  btnMontar.addEventListener('click', () => setExplode(0));
+  btnExplodir.addEventListener('click', () => setExplode(100));
+
+  document.querySelectorAll('[data-exp-sh]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-exp-sh]').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      shade = btn.dataset.expSh;
+      document.getElementById('expShadeLabel').textContent = btn.textContent.toUpperCase();
+      applyShade();
+    });
+  });
+
+  document.getElementById('stlUploadInput').addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const buf = await file.arrayBuffer();
+    const dv = new DataView(buf);
+    const tris = dv.getUint32(80, true);
+    const pos = new Float32Array(tris * 9);
+    const norm = new Float32Array(tris * 9);
+    let off = 84;
+    for (let i = 0; i < tris; i++){
+      const nx = dv.getFloat32(off, true), ny = dv.getFloat32(off + 4, true), nz = dv.getFloat32(off + 8, true);
+      off += 12;
+      for (let v = 0; v < 3; v++){
+        const idx = i * 9 + v * 3;
+        pos[idx] = dv.getFloat32(off, true);
+        pos[idx + 1] = dv.getFloat32(off + 4, true);
+        pos[idx + 2] = dv.getFloat32(off + 8, true);
+        norm[idx] = nx; norm[idx + 1] = ny; norm[idx + 2] = nz;
+        off += 12;
+      }
+      off += 2;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
+    geo.computeBoundingBox();
+    const center = new THREE.Vector3(); geo.boundingBox.getCenter(center);
+    const size = new THREE.Vector3(); geo.boundingBox.getSize(size);
+    const scale = 2.6 / (Math.max(size.x, size.y, size.z) || 1);
+    geo.translate(-center.x, -center.y, -center.z);
+    geo.scale(scale, scale, scale);
+    while (stlGroup.children.length) stlGroup.remove(stlGroup.children[0]);
+    const m = new THREE.Mesh(geo, makeMat(0x16c9b0, 0x042420));
+    wireOverlay(m, 0x081620);
+    stlGroup.add(m);
+    assembly.visible = false;
+    guideGroup.visible = false;
+    stlGroup.visible = true;
+    badge.textContent = `STL · ${file.name}`;
+  });
+
+  let sph = { r: 6.2, yaw: 0.55, pitch: 1.05 };
+  function syncCam(){
+    camera.position.x = sph.r * Math.sin(sph.pitch) * Math.sin(sph.yaw);
+    camera.position.y = sph.r * Math.cos(sph.pitch);
+    camera.position.z = sph.r * Math.sin(sph.pitch) * Math.cos(sph.yaw);
+    camera.lookAt(0, 0, 0);
+  }
+  syncCam();
+
+  document.querySelectorAll('[data-exp-cam]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      autoSpin = false;
+      document.getElementById('expSpinBtn')?.classList.remove('active');
+      document.querySelectorAll('[data-exp-cam]').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      const v = btn.dataset.expCam;
+      if (v === 'iso')   sph = { r: 6.2, yaw: 0.55, pitch: 1.05 };
+      if (v === 'front') sph = { r: 5.8, yaw: 0.0,  pitch: 1.42 };
+      if (v === 'top')   sph = { r: 5.8, yaw: 0.0,  pitch: 0.16 };
+      syncCam();
+    });
+  });
+
+  const spinBtn = document.getElementById('expSpinBtn');
+  if (spinBtn){
+    spinBtn.addEventListener('click', () => {
+      autoSpin = !autoSpin;
+      spinBtn.classList.toggle('active', autoSpin);
+    });
+  }
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  function detectPartAt(clientX, clientY){
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(assembly.children, true);
+    if (!hits.length) return null;
+    const hitObj = hits[0].object;
+    const found = partsSpec.find(pt => insideGroup(hitObj, pt.grp));
+    return found ? found.id : null;
+  }
+
+  let down = false, moved = false, px = 0, py = 0;
+  mount.addEventListener('pointerdown', e => {
+    autoSpin = false;
+    spinBtn?.classList.remove('active');
+    down = true; moved = false; px = e.clientX; py = e.clientY;
+  });
+  window.addEventListener('pointerup', e => {
+    if (down && !moved && assembly.visible){
+      const picked = detectPartAt(e.clientX, e.clientY);
+      if (picked && hoverId !== picked){
+        hoverId = picked;
+        applyShade();
+      }
+      setExplode(expTarget < 0.5 ? 100 : 0);
+    }
+    down = false;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down){
+      if (assembly.visible){
+        const hovered = detectPartAt(e.clientX, e.clientY);
+        if (hovered !== hoverId){
+          hoverId = hovered;
+          applyShade();
+        }
+      }
+      return;
+    }
+    const dx = e.clientX - px, dy = e.clientY - py;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    px = e.clientX; py = e.clientY;
+    sph.yaw -= dx * 0.008;
+    sph.pitch = Math.max(0.15, Math.min(Math.PI - 0.15, sph.pitch - dy * 0.008));
+    syncCam();
+  });
+  mount.addEventListener('wheel', e => {
+    e.preventDefault();
+    sph.r = Math.max(3.2, Math.min(10, sph.r + e.deltaY * 0.004));
+    syncCam();
+  }, { passive: false });
+
+  window.addEventListener('resize', () => {
+    if (!mount.clientWidth || !mount.clientHeight) return;
+    camera.aspect = mount.clientWidth / mount.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(mount.clientWidth, mount.clientHeight);
+  });
+
+  function renderLoop(){
+    requestAnimationFrame(renderLoop);
+    expNow += (expTarget - expNow) * 0.12;
+    guideGroup.visible = assembly.visible && expNow > 0.02;
+    if (assembly.visible){
+      partsSpec.forEach(pt => {
+        pt.grp.position.set(pt.exp[0] * expNow, pt.exp[1] * expNow, pt.exp[2] * expNow);
+      });
+    }
+    if (autoSpin && !down && !reduceMotion){
+      sph.yaw += 0.0025;
+      syncCam();
+    }
+    renderer.render(scene, camera);
+  }
+  renderLoop();
+})();
+</script>
+
+<div class="models-lightbox" id="modelsLightbox" role="dialog" aria-modal="true" aria-label="Modelo 3D ampliado">
+  <button class="models-lightbox-close" id="modelsClose" type="button" aria-label="Fechar imagem">×</button>
+  <img id="modelsLargeImage" src="" alt="">
+  <p id="modelsCaption"></p>
+  <div class="models-lightbox-nav">
+    <button id="modelsPrevious" type="button">← Anterior</button>
+    <button id="modelsNext" type="button">Próxima →</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const filters = [...document.querySelectorAll('[data-model-filter]')];
+  const groups = [...document.querySelectorAll('[data-model-group]')];
+  filters.forEach(button => button.addEventListener('click', () => {
+    const selected = button.dataset.modelFilter;
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    groups.forEach(group => { group.hidden = selected !== 'all' && group.dataset.modelGroup !== selected; });
+  }));
+
+  const buttons = [...document.querySelectorAll('.model-image-button')];
+  const lightbox = document.getElementById('modelsLightbox');
+  const largeImage = document.getElementById('modelsLargeImage');
+  const caption = document.getElementById('modelsCaption');
+  let current = -1;
+  let previousFocus = null;
+
+  buttons.forEach(button => {
+    const img = button.querySelector('img');
+    img.addEventListener('error', () => button.classList.add('missing'));
+    img.addEventListener('load', () => button.classList.remove('missing'));
+  });
+
+  function show(index) {
+    if (index < 0 || index >= buttons.length || buttons[index].classList.contains('missing')) return;
+    const img = buttons[index].querySelector('img');
+    current = index;
+    largeImage.src = img.src;
+    largeImage.alt = img.alt;
+    caption.textContent = img.alt;
+    document.getElementById('modelsPrevious').disabled = index === 0;
+    document.getElementById('modelsNext').disabled = index === buttons.length - 1;
+    lightbox.classList.add('open');
+    document.getElementById('modelsClose').focus();
+  }
+  function close() {
+    lightbox.classList.remove('open');
+    largeImage.removeAttribute('src');
+    if (previousFocus) previousFocus.focus();
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    previousFocus = button;
+    show(index);
+  }));
+  document.getElementById('modelsClose').addEventListener('click', close);
+  document.getElementById('modelsPrevious').addEventListener('click', () => show(current - 1));
+  document.getElementById('modelsNext').addEventListener('click', () => show(current + 1));
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) close(); });
+  document.addEventListener('keydown', event => {
+    if (!lightbox.classList.contains('open')) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+})();
+</script>
+
+<!-- ===== Upgrade: malha no hero, osciloscópio de IA, log, paleta de comandos, spotlight, progresso ===== -->
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  /* ---------- CSS ---------- */
+  const st = document.createElement('style');
+  st.textContent = `
+  .fx-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:210;background:var(--signal);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;box-shadow:0 0 12px var(--signal)}
+  #fxMesh{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .fx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+    background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(22,201,176,.13),transparent 65%)}
+  .fx-spot:hover>.fx-glow{opacity:1}
+  .fx-spot{position:relative}
+  .fx-k{display:inline-flex;align-items:center;gap:8px;margin-right:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--paper-dim);font:12px 'JetBrains Mono',monospace;cursor:pointer;transition:border-color .2s,color .2s}
+  .fx-k:hover{border-color:var(--signal);color:var(--signal-soft)}
+  .fx-k kbd{font:inherit;padding:1px 6px;border-radius:5px;background:var(--panel-3);color:var(--signal-soft)}
+  @media(max-width:920px){.fx-k{display:none}}
+  .fx-live{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:18px}
+  .fx-box{background:rgba(4,9,13,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .fx-head{display:flex;justify-content:space-between;gap:10px;font:11px 'JetBrains Mono',monospace;color:var(--paper-dim);margin-bottom:8px}
+  .fx-head b{color:var(--signal-soft);font-weight:600}
+  .fx-head b.warn{color:var(--alert)}
+  #fxScope{width:100%;height:150px;display:block}
+  .fx-log{font:11px/1.7 'JetBrains Mono',monospace;color:var(--paper-dim);height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .fx-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fx-log .ok em{color:var(--signal);font-style:normal}
+  .fx-log .bad{color:var(--alert)}
+  @media(max-width:920px){.fx-live{grid-template-columns:1fr}}
+  .fx-pal{position:fixed;inset:0;z-index:400;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px 16px;background:rgba(2,6,9,.72);backdrop-filter:blur(6px)}
+  .fx-pal.open{display:flex}
+  .fx-pal-box{width:min(600px,100%);background:var(--panel);border:1px solid rgba(22,201,176,.35);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .fx-pal input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--paper);padding:17px 18px;font:15px 'Inter',sans-serif;outline:none}
+  .fx-pal ul{list-style:none;margin:0;padding:6px;max-height:340px;overflow:auto}
+  .fx-pal li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--paper)}
+  .fx-pal li small{font:11px 'JetBrains Mono',monospace;color:var(--paper-dim)}
+  .fx-pal li[aria-selected="true"]{background:var(--signal-dim);color:var(--signal-soft)}
+  .fx-pal .empty{padding:18px;color:var(--paper-dim);font-size:13.5px;cursor:default}
+  .fx-pal-foot{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--line);font:10.5px 'JetBrains Mono',monospace;color:var(--paper-dim)}`;
+  document.head.appendChild(st);
+
+  /* ---------- Barra de progresso ---------- */
+  const bar = Object.assign(document.createElement('div'), { className: 'fx-progress' });
+  document.body.appendChild(bar);
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- Malha de telemetria no hero ---------- */
+  const hero = $('#heroSection');
+  if (hero) {
+    const cv = Object.assign(document.createElement('canvas'), { id: 'fxMesh' });
+    cv.setAttribute('aria-hidden', 'true');
+    hero.prepend(cv);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, nodes = [], mouse = { x: -999, y: -999 }, visible = true;
+    const build = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, W / 20));
+      nodes = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22
+      }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const LINK = 130;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (!reduce) {
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > W) a.vx *= -1;
+          if (a.y < 0 || a.y > H) a.vy *= -1;
+        }
+        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        ctx.fillStyle = dm < 160 ? 'rgba(139,231,216,.95)' : 'rgba(22,201,176,.4)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, dm < 160 ? 2.4 : 1.6, 0, 6.283); ctx.fill();
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < LINK) {
+            const near = dm < 160 || Math.hypot(b.x - mouse.x, b.y - mouse.y) < 160;
+            ctx.strokeStyle = `rgba(22,201,176,${(1 - d / LINK) * (near ? .5 : .16)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+    };
+    const loop = () => { if (visible && !document.hidden) draw(); if (!reduce) requestAnimationFrame(loop); };
+    build(); draw();
+    if (!reduce) loop();
+    new ResizeObserver(() => { build(); draw(); }).observe(hero);
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(hero);
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 }; });
+  }
+
+  /* ---------- Osciloscópio de IA + log de inferência ---------- */
+  const strip = $('.dash-telemetry-strip');
+  if (strip) {
+    const wrap = document.createElement('div');
+    wrap.className = 'fx-live';
+    wrap.innerHTML = `
+      <div class="fx-box">
+        <div class="fx-head"><span>Forma de onda de vibração (ilustrativa)</span><b id="fxBand">dentro da banda de ±2σ</b></div>
+        <canvas id="fxScope" role="img" aria-label="Gráfico em tempo real da vibração com a banda de normalidade aprendida pela IA"></canvas>
+      </div>
+      <div class="fx-box">
+        <div class="fx-head"><span>Log de inferência</span><b>RPI-EDGE-04</b></div>
+        <div class="fx-log" id="fxLog" role="log" aria-live="off"></div>
+      </div>`;
+    strip.after(wrap);
+
+    const cv = $('#fxScope'), ctx = cv.getContext('2d'), band = $('#fxBand');
+    const N = 220, buf = new Array(N).fill(0);
+    let w = 0, h = 150, t = 0, last = 0;
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    new ResizeObserver(size).observe(cv); size();
+    const BAND = .25; // meia-altura relativa da banda de normalidade
+    const frame = ts => {
+      requestAnimationFrame(frame);
+      if (document.hidden || ts - last < (reduce ? 160 : 33)) return;
+      last = ts; t += .2;
+      const v = parseFloat(($('#val-vib')?.textContent || '0.021').replace(',', '.')) || .021;
+      const a = v / .09;
+      buf.push((a * (Math.sin(t) + .5 * Math.sin(t * 2.5 + 1)) * 1.6 + (Math.random() - .5) * .12) / 2.4);
+      buf.shift();
+      const mid = h / 2, sig = css('--signal'), alert = css('--alert');
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(22,201,176,.08)';
+      ctx.fillRect(0, mid - BAND * mid, w, BAND * mid * 2);
+      ctx.strokeStyle = 'rgba(139,231,216,.28)'; ctx.setLineDash([4, 5]);
+      [-BAND, BAND].forEach(k => { ctx.beginPath(); ctx.moveTo(0, mid - k * mid); ctx.lineTo(w, mid - k * mid); ctx.stroke(); });
+      ctx.setLineDash([]);
+      let out = false;
+      ctx.lineWidth = 1.6;
+      for (let i = 1; i < N; i++) {
+        const x0 = (i - 1) / (N - 1) * w, x1 = i / (N - 1) * w;
+        const bad = Math.abs(buf[i]) > BAND;
+        if (bad && i > N - 40) out = true;
+        ctx.strokeStyle = bad ? alert : sig;
+        ctx.beginPath(); ctx.moveTo(x0, mid - buf[i - 1] * mid); ctx.lineTo(x1, mid - buf[i] * mid); ctx.stroke();
+      }
+      band.textContent = out ? 'fora da banda: anomalia' : 'dentro da banda de ±2σ';
+      band.classList.toggle('warn', out);
+    };
+    requestAnimationFrame(frame);
+
+    const log = $('#fxLog'), score = $('#anomalyScore');
+    let wasWarn = false;
+    const line = (cls, html) => {
+      const d = document.createElement('div'); d.className = cls; d.innerHTML = html;
+      log.appendChild(d); while (log.children.length > 8) log.firstChild.remove();
+    };
+    if (score) new MutationObserver(() => {
+      const hh = new Date().toLocaleTimeString('pt-BR');
+      const warn = score.classList.contains('warn');
+      const sigma = score.textContent;
+      if (warn && !wasWarn) {
+        line('bad', `${hh} σ=${sigma} acima do limiar`);
+        line('bad', `${hh} alerta enviado via ntfy`);
+      } else if (!warn && wasWarn) {
+        line('ok', `${hh} <em>●</em> retorno à linha de base`);
+      } else {
+        line(warn ? 'bad' : 'ok', `${hh} <em>●</em> inferência 12ms σ=${sigma}`);
+      }
+      wasWarn = warn;
+    }).observe(score, { childList: true, characterData: true, subtree: true, attributes: true });
+  }
+
+  /* ---------- Spotlight nos cards ---------- */
+  const cardSel = '.benefit-card,.spec-card,.sensor-card,.model-card,.team-card,.ps-card';
+  $$(cardSel).forEach(c => {
+    c.classList.add('fx-spot');
+    c.appendChild(Object.assign(document.createElement('span'), { className: 'fx-glow' }));
+  });
+  let raf = 0;
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest?.(cardSel); if (!c || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0; const r = c.getBoundingClientRect();
+      c.style.setProperty('--gx', e.clientX - r.left + 'px');
+      c.style.setProperty('--gy', e.clientY - r.top + 'px');
+    });
+  }, { passive: true });
+
+  /* ---------- Paleta de comandos (Ctrl/⌘ + K) ---------- */
+  const go = id => () => $(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  const click = (sel, scrollTo) => () => { if (scrollTo) go(scrollTo)(); $(sel)?.click(); };
+  const cmds = [
+    ['Ir para Benefícios', 'seção', go('#beneficios')],
+    ['Ir para Produto', 'seção', go('#produto')],
+    ['Ir para Modelos 3D', 'seção', go('#modelos')],
+    ['Ir para Como funciona', 'seção', go('#como-funciona')],
+    ['Ir para Painel', 'seção', go('#painel')],
+    ['Ir para Equipe', 'seção', go('#equipe')],
+    ['Ir para Contato', 'seção', go('#contato')],
+    ['Simular pico de vibração', 'painel', click('#simulateBtn', '#painel')],
+    ['Alternar ciclo de IA automático', 'painel', click('#autoDemoBtn', '#painel')],
+    ['Explodir peça 3D', 'modelo 3D', click('#expExplodirBtn', '#modelos')],
+    ['Montar peça 3D', 'modelo 3D', click('#expMontarBtn', '#modelos')],
+    ['Girar peça automaticamente', 'modelo 3D', click('#expSpinBtn', '#modelos')],
+    ['Câmera isométrica', 'modelo 3D', click('[data-exp-cam="iso"]', '#modelos')],
+    ['Câmera frontal', 'modelo 3D', click('[data-exp-cam="front"]', '#modelos')],
+    ['Câmera de topo', 'modelo 3D', click('[data-exp-cam="top"]', '#modelos')],
+    ['Sombreamento raio-X', 'modelo 3D', click('[data-exp-sh="xray"]', '#modelos')],
+    ['Sombreamento malha', 'modelo 3D', click('[data-exp-sh="wire"]', '#modelos')],
+    ['Sombreamento sólido', 'modelo 3D', click('[data-exp-sh="solid"]', '#modelos')],
+    ['Galeria: todos os modelos', 'galeria', click('[data-model-filter="all"]', '#modelos')],
+    ['Galeria: Hexá', 'galeria', click('[data-model-filter="hexa"]', '#modelos')],
+    ['Galeria: sensor de temperatura', 'galeria', click('[data-model-filter="bme"]', '#modelos')],
+    ['Galeria: sensor de som', 'galeria', click('[data-model-filter="inmp"]', '#modelos')]
+  ];
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  const pal = document.createElement('div');
+  pal.className = 'fx-pal';
+  pal.innerHTML = `<div class="fx-pal-box" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+    <input type="text" placeholder="Ir para uma seção ou executar uma ação" aria-label="Buscar comando" role="combobox" aria-expanded="true" aria-controls="fxList" autocomplete="off">
+    <ul id="fxList" role="listbox"></ul>
+    <div class="fx-pal-foot"><span>↑↓ navegar</span><span>Enter executar</span><span>Esc fechar</span></div></div>`;
+  document.body.appendChild(pal);
+  const inp = $('input', pal), list = $('#fxList', pal);
+  let shown = [], sel = 0, prev = null;
+
+  const render = () => {
+    const q = norm(inp.value.trim()).split(/\s+/).filter(Boolean);
+    shown = cmds.filter(c => q.every(w => norm(c[0] + ' ' + c[1]).includes(w)));
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = '';
+    if (!shown.length) {
+      list.innerHTML = '<li class="empty" role="presentation">Nenhum comando encontrado. Tente “painel” ou “explodir”.</li>'; return;
+    }
+    shown.forEach((c, i) => {
+      const li = document.createElement('li');
+      li.id = 'fxo' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === sel));
+      li.innerHTML = '<span></span><small></small>';
+      li.firstChild.textContent = c[0]; li.lastChild.textContent = c[1];
+      li.addEventListener('click', () => run(i));
+      li.addEventListener('mousemove', () => { sel = i; mark(); });
+      list.appendChild(li);
+    });
+    inp.setAttribute('aria-activedescendant', 'fxo' + sel);
+  };
+  const mark = () => {
+    $$('li[role="option"]', list).forEach((li, i) => li.setAttribute('aria-selected', String(i === sel)));
+    $('#fxo' + sel, list)?.scrollIntoView({ block: 'nearest' });
+    inp.setAttribute('aria-activedescendant', 'fxo' + sel);
+  };
+  const open = () => { prev = document.activeElement; inp.value = ''; sel = 0; render(); pal.classList.add('open'); inp.focus(); };
+  const close = () => { pal.classList.remove('open'); prev?.focus?.(); };
+  const run = i => { const c = shown[i]; if (!c) return; close(); setTimeout(c[2], 60); };
+
+  inp.addEventListener('input', () => { sel = 0; render(); });
+  pal.addEventListener('click', e => { if (e.target === pal) close(); });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? close() : open(); return; }
+    if (!pal.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+    else if (e.key === 'Tab') { e.preventDefault(); }
+  });
+
+  const nav = $('.nav-demo');
+  if (nav) {
+    const k = document.createElement('button');
+    k.type = 'button'; k.className = 'fx-k'; k.setAttribute('aria-label', 'Abrir paleta de comandos');
+    k.innerHTML = 'Comandos <kbd>Ctrl K</kbd>';
+    k.addEventListener('click', open);
+    nav.before(k);
+  }
+})();
+</script>
+
 </body>
 </html>
