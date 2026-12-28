@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7b8d1">
+<title>Operação: presente perfeito 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff5f9;--card:#ffffffd9;--solid:#fff;--text:#5b2c43;--muted:#8d5f75;--title:#a92f69;--hot:#d42c7d;--line:#f4c6da;--soft:#ffe3ef;--glow:#ff69ad40;--a:#ffc2dc;--b:#e2ccff;--c:#ffdccb}
+[data-theme=dark]{--bg:#150817;--card:#2a1230d9;--solid:#2a1230;--text:#ffe6f2;--muted:#d4a5c0;--title:#ff9bcb;--hot:#e0348a;--line:#5d2c56;--soft:#43204a;--glow:#ff4fa666;--a:#7a1f58;--b:#48247d;--c:#702c4c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{width:min(1140px,92%);margin:auto}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:48vw;height:48vw;border-radius:50%;filter:blur(80px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--a);left:-12%;top:-10%}
+.aurora i:nth-child(2){background:var(--b);right:-14%;top:22%;animation-delay:-5s}
+.aurora i:nth-child(3){background:var(--c);left:22%;bottom:-24%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(7vw,6vh) scale(1.15)}}
+#progress{position:fixed;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#ff5fa8,#b277ff,#ffb35f);transform:scaleX(0);transform-origin:left;z-index:50}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+.hero{min-height:92vh;display:grid;grid-template-columns:1.25fr .75fr;gap:45px;align-items:center;padding:60px 0}
+.eyebrow{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--title)}
+h1,h2{font-family:'Playfair Display',serif;color:var(--title);font-weight:800}
+h1{font-size:clamp(3rem,7.4vw,6.2rem);line-height:.95;letter-spacing:-.04em;margin:24px 0 20px}
+h1 em{background:linear-gradient(100deg,#ff4f9f,#b06bff,#ff9a6b,#ff4f9f);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding-right:.08em}
+@keyframes shine{to{background-position:300%}}
+.hero p{font-size:1.08rem;line-height:1.7;max-width:600px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.btn{border:0;border-radius:99px;padding:14px 22px;font-weight:800;text-decoration:none;background:var(--hot);color:#fff;box-shadow:0 10px 26px var(--glow);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:var(--card);color:var(--title);border:1px solid var(--line);box-shadow:none}
+.stamp{font-weight:800;color:var(--title)}
+.hero small{display:block;margin-top:8px;color:var(--muted)}
+.polaroid{background:#fff;color:#8f3d65;padding:14px 14px 20px;border-radius:12px;transform:rotate(4deg);box-shadow:0 28px 65px var(--glow);text-align:center;font-weight:800;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-1deg) translateY(-12px)}}
+.media{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));font-size:4rem}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.polaroid .media{aspect-ratio:1;border-radius:8px;margin-bottom:14px}
+.count{display:flex;gap:10px;margin:22px 0}
+.count[hidden]{display:none}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:70px;text-align:center;font-size:.72rem;color:var(--muted)}
+.count b{display:block;font-size:1.6rem;color:var(--title)}
+
+.marquee{overflow:hidden;background:#d42c7d;color:#fff;padding:13px 0;transform:rotate(-1.2deg) scale(1.02);font-weight:800;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 26s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.toolbar{position:sticky;top:0;z-index:20;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);margin-top:28px;padding:12px 0}
+.tools{display:flex;gap:9px;align-items:center}
+.brand{font-weight:800;color:var(--title);margin-right:auto}
+#search{width:240px;min-width:0;border:1px solid var(--line);border-radius:99px;background:var(--solid);padding:10px 16px}
+.icon{border:1px solid var(--line);background:var(--solid);border-radius:99px;height:43px;min-width:43px;padding:0 13px;font-weight:800}
+.icon[aria-pressed=true]{background:var(--hot);color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:11px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--solid);font-size:.82rem;font-weight:700}
+nav a.on,nav a:hover{background:var(--hot);color:#fff}
+
+.intro{text-align:center;padding:50px 0 5px}
+.intro h2{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 8px}
+.intro p{color:var(--muted);margin:0}
+.category{padding:36px 0 10px;scroll-margin-top:110px}
+.category h2{font-size:clamp(1.45rem,4vw,2.1rem);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:20px}
+.item{--x:50%;--y:50%;position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .2s,box-shadow .3s}
+.item:hover{box-shadow:0 20px 45px var(--glow)}
+.item::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#ffffff66,transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.item:hover::after{opacity:1}
+.item .media{height:215px;font-size:5.5rem}
+.item .media span{filter:drop-shadow(0 12px 12px #6b184433);transition:transform .35s}
+.item:hover .media span{transform:scale(1.18) rotate(-7deg)}
+.item .media img{transition:transform .5s}
+.item:hover .media img{transform:scale(1.06)}
+.fav{position:absolute;right:12px;top:12px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#d42c7d;font-size:1.25rem;box-shadow:0 5px 16px #0002}
+.body{padding:18px;display:flex;flex-direction:column;flex:1}
+.body h3{margin:0 0 7px;font-size:1.1rem}
+.body p{margin:0 0 17px;color:var(--muted);font-size:.91rem;line-height:1.5}
+.links{margin-top:auto;display:grid;gap:8px}
+.link,.give{display:block;width:100%;text-align:center;padding:11px;border-radius:14px;font-weight:800;font-size:.87rem;text-decoration:none}
+.link{background:var(--soft);color:var(--title)}
+.link.free{background:none;border:1px dashed var(--line)}
+.give{border:1px solid var(--line);background:none}
+.item.given .media{filter:grayscale(.7)}
+.item.given .give{background:#24734d;color:#fff}
+
+.meme{display:grid;grid-template-columns:270px 1fr;align-items:center;gap:28px;max-width:860px;margin:45px auto;padding:18px;border:1px solid var(--line);border-radius:30px;background:var(--card);box-shadow:0 18px 45px var(--glow)}
+.meme .media{height:210px;border-radius:20px}
+.meme strong{font:800 clamp(1.3rem,3vw,1.85rem)/1.2 'Playfair Display',serif;color:var(--title)}
+.meme p{color:var(--muted);line-height:1.55;margin:10px 0 0}
+#empty{text-align:center;padding:60px 0;color:var(--muted)}
+.end{text-align:center;padding:42px 22px;margin:50px 0 25px;border-radius:34px;background:linear-gradient(135deg,var(--a),var(--b))}
+.end .media{width:min(270px,85%);height:230px;margin:0 auto 20px;border-radius:24px}
+.end h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 12px}
+.end p{max-width:620px;margin:0 auto 24px;line-height:1.65}
+footer{text-align:center;padding:15px 20px 95px;color:var(--muted);font-size:.85rem}
+.top{position:fixed;right:17px;bottom:17px;z-index:19;padding:12px 17px}
+dialog{border:1px solid var(--line);border-radius:30px;background:var(--solid);color:var(--text);width:min(420px,90vw);padding:32px;text-align:center;box-shadow:0 30px 90px #0006}
+dialog::backdrop{background:#2b0a20a6;backdrop-filter:blur(7px)}
+#rEmoji{font-size:5rem}
+#rName{min-height:2.5em;margin:10px 0}
+dialog .actions{justify-content:center;margin-bottom:0}
+[hidden]{display:none!important}
+
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:42px 0;text-align:center;gap:30px}
+ .hero p{margin-inline:auto}.actions,.count{justify-content:center}
+ .polaroid{width:min(280px,80%);margin:auto}
+ .brand{display:none}#search{flex:1;width:0}
+ .meme{grid-template-columns:1fr;text-align:center}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .item .media{height:150px;font-size:4rem}.body{padding:13px}.body h3{font-size:.98rem}.body p{font-size:.82rem}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="progress"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="hero wrap">
+ <div>
+  <span class="eyebrow">✦ edição especial · aniversário ✦</span>
+  <h1>Operação:<br><em>presente perfeito</em> 💗</h1>
+  <p>Amigas, sejam muito bem-vindas ao guia oficial de como fazer uma garota ficar extremamente feliz no próprio aniversário. Reuni algumas ideias, links e pequenos sinais do universo. Escolham com carinho! 🎁</p>
+  <div class="count" id="count" hidden></div>
+  <div class="actions">
+   <a class="btn" href="#catalogo">ver os presentes 🎁</a>
+   <button class="btn alt" data-roulette>escolhe por mim 🎲</button>
+  </div>
+  <div class="stamp">🎀 wishlist aprovada pela própria aniversariante™</div>
+  <small>feito com amor, glitter imaginário e uma quantidade questionável de opções ✨</small>
+ </div>
+ <div class="polaroid">
+  <div class="media">🐱<img data-gif="fbXgoYN48hTTq" alt="Meme de Meninas Malvadas sobre o dia 3 de outubro"></div>
+  “que dia é hoje?” o dia de me dar presente 💅
+ </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<div class="toolbar"><div class="wrap">
+ <div class="tools">
+  <span class="brand">🎀 central de presentes</span>
+  <input id="search" type="search" placeholder="🔎 procurar um mimo..." aria-label="Procurar presente">
+  <button class="icon" id="favOnly" aria-pressed="false" aria-label="Mostrar só favoritos">♥ <span id="favCount">0</span></button>
+  <button class="icon" id="theme" aria-label="Alternar modo balada">🪩</button>
+ </div>
+ <nav id="nav" aria-label="Categorias"></nav>
+</div></div>
+
+<main class="wrap" id="catalogo">
+ <div class="intro"><h2>um catálogo de possibilidades ✨</h2><p>clique nos botões para ver as referências de cada presente</p></div>
+ <div id="catalog"></div>
+ <p id="empty" hidden>nenhum mimo por aqui... tenta outra palavra? 🥺</p>
+ <section class="end">
+  <div class="media">🎂<img data-gif="G6ojXggFcXWCs" loading="lazy" alt="Meme de Meninas Malvadas"></div>
+  <h2>obrigada por participar!</h2>
+  <p>O mais importante é o carinho — qualquer escolha feita com amor já vai deixar meu dia mais feliz. Esta lista é só para inspirar e facilitar a vida das minhas cúmplices. Vocês são incríveis! ♡</p>
+  <button class="btn" id="party">soltar confete 🎉</button>
+ </section>
+</main>
+<footer>feito com muito <b>rosa, carinho e um pouquinho de surtinho</b> · wishlist oficial 💗<br>GIFs via GIPHY</footer>
+<a class="btn top" href="#top" aria-label="Voltar ao topo">↑</a>
+
+<dialog id="roulette" aria-labelledby="rName">
+ <div id="rEmoji">🎁</div><h2 id="rName"></h2>
+ <div class="actions">
+  <button class="btn" id="rGo">ver presente</button>
+  <button class="btn alt" id="rAgain">girar de novo</button>
+  <button class="btn alt" id="rClose">fechar</button>
+ </div>
+</dialog>
+
+<script>
+/* ===== PERSONALIZE AQUI =====
+   Data do aniversário: "2027-03-15T00:00:00" (vazio = sem contagem)
+   Foto de um presente: preencha img com um link ou arquivo, ex.: "bolsa.jpg" */
+const BIRTHDAY = "";
+const TK = "https://vt.tiktok.com/";
+const YS = "https://www.ysyacessorios.com.br/produtos/";
+const PH = "https://acdn-us.mitiendanube.com/stores/001/636/425/products/";
+
+const DATA = [
+ {id:"beleza",nav:"💄 Beleza",title:"💄 Beleza & autocuidado",items:[
+  {n:"Necessaire",e:"👝",d:"Para organizar os itens essenciais de uma garota que claramente precisa de uma bolsinha para cada ocasião.",u:TK+"ZS9m25qbTEbrV-0kLre/",img:""}]},
+ {id:"make",nav:"💋 Make",title:"💋 Maquiagem",items:[
+  {n:"Iluminador em pó",e:"✨",d:"Para entregar brilho, glow e presença por onde passar.",u:TK+"ZS9m2aexLqxLP-jVxwx/",img:""},
+  {n:"Paleta de sombras",e:"🎨",d:"Porque sempre existe uma make nova para testar.",u:"https://onelink.shein.com/65/6cl3ldjjjeo0?shc=2_RzhhOHJi8jA",img:""},
+  {n:"Máscara de cílios",e:"👁️",d:"Cílios de milhões. Olhar de milhões. Tudo de milhões.",u:TK+"ZS9m2a4mdEAJq-bh3LF/",img:""},
+  {n:"Espelho de maquiagem com LED",e:"🪞",d:"O camarim particular que toda diva merece.",u:TK+"ZS9m2a7msfXLV-Am6q5/",img:""}]},
+ {id:"skin",nav:"🧴 Skincare",title:"🧴 Skincare",items:[
+  {n:"Hidratante facial",e:"🧴",d:"Pele hidratada, autoestima em dia e rotina de milhões.",u:TK+"ZS9m2mLvwqqdh-j64R9/",img:""}]},
+ {id:"bolsas",nav:"👜 Bolsas",title:"👜 Bolsas & acessórios",items:[
+  {n:"Bolsa de ombro",e:"👜",d:"Uma bolsa nova nunca é “só mais uma bolsa”.",u:"https://onelink.shein.com/65/6cl4kiacqkvi?shc=2_RzhCGcZ8l13",img:""},
+  {n:"Óculos de sol",e:"🕶️",d:"Para sair no sol ou simplesmente servir beleza.",u:TK+"ZS9m2uqd5e22L-eEOfO/",img:""}]},
+ {id:"joias",nav:"💍 Joias",title:"💍 Joias & bijuterias",items:[
+  {n:"Colar de infinito",e:"♾️",d:"Delicado, simbólico e cheio de significado.",free:"sem link · ideia livre ♡",img:""},
+  {n:"Colar de signo em prata",e:"♈",d:"Um detalhe personalizado para usar sempre.",u:YS+"colar-de-signo-prata/?entry_path=category&entry_category_id=19550099&utm_source=ig&utm_medium=social&utm_content=link_in_bio",img:PH+"img_3913-98778ca5b4366fc0d617561570621265-480-0.webp"},
+  {n:"Choker madrepérola olho grego",e:"🧿",d:"Prata + madrepérola + proteção = combinação linda.",u:YS+"choker-madreperola-olho-grego-prata/?entry_path=category&entry_category_id=19550099",img:PH+"50d7106a-0209-4d45-9de2-0b13fb3865a91-f31d3e37d7155e814c16802149895832-480-0.webp"},
+  {n:"Pulseira hand chain de trevo",e:"🍀",d:"Um acessório diferente e delicado.",u:YS+"hand-chain-trevo-e-ponto-de-luz-prata/?entry_path=category&entry_category_id=28973359",img:PH+"6257a8e1-fc01-436e-bd1a-35506d5de524-7d817b947436466fba17502514406996-480-0.webp"},
+  {n:"Anel olho grego cravejado",e:"💍",d:"Um toque de brilho para as mãos.",u:YS+"anel-olho-grego-cravejado-prata-1dwee/?entry_path=category&entry_category_id=19547344",img:PH+"anel-olho-grego-cravejado-prata-4-c1e8cdb8be271c14ac17870554287884-480-0.webp"},
+  {n:"Anel de nó em prata",e:"🎗️",d:"Minimalista e charmoso — daqueles que combinam com tudo.",u:YS+"anel-no-prata/?entry_path=category&entry_category_id=19547344",img:PH+"anel-no-prata-2-df041a5b1cb0c35f5717736846774226-480-0.webp"},
+  {n:"Argola click cravejada",e:"💎",d:"Um clássico que nunca decepciona.",u:YS+"argola-click-cravejada-prata/?entry_path=category&entry_category_id=19546037",img:PH+"1-20db2b77d639ef4c3517256264014215-480-0.webp"},
+  {n:"Berloques",e:"🧸",d:"Para montar algo com a sua cara.",u:"https://meli.la/1uKVc4M",img:""}]},
+ {id:"sapatos",nav:"👟 Sapatos",title:"👟 Sapatos",items:[
+  {n:"Tênis",e:"👟",d:"Um tênis bonito e confortável é sempre bem-vindo.",free:"sem link · modelo livre ♡",img:""},
+  {n:"Chinelo",e:"🩴",d:"Conforto também é presente, viu?",u:"https://meli.la/21s8Sh6",img:""},
+  {n:"Crocs",e:"🐊",d:"Numeração: <b>37/38</b>. A moda é ser feliz e confortável.",u:"https://s.shopee.com.br/AUwgnIC2X3",img:""}]},
+ {id:"casa",nav:"🏠 Casa",title:"🏠 Decoração para casa",items:[
+  {n:"Porta-retrato",e:"🖼️",d:"Para guardar uma memória bonita em um cantinho especial.",u:TK+"ZS9mjATvtFyXj-xUQJB/",img:""},
+  {n:"Vasos",e:"🪴",d:"Um detalhe fofo para deixar qualquer espaço mais bonito.",u:TK+"ZS9mjDNJSnPP2-xBrKl/",img:""}]},
+ {id:"tech",nav:"📱 Tech",title:"📱 Acessórios para celular & Kindle",items:[
+  {n:"Capinha",e:"📱",d:"Porque proteger o celular também pode ser uma questão de estilo.",u:"https://s.shopee.com.br/AAJqPexscH?share_channel_code=1",img:""}]},
+ {id:"doces",nav:"🍫 Doces",title:"🍫 Comidas & doces",items:[
+  {n:"Caixa de chocolates",e:"🍫",d:"Não tem erro. Chocolate é uma linguagem universal de amor.",free:"ideia livre · surpreenda ♡",img:""}]},
+ {id:"bebidas",nav:"🥂 Bebidas",title:"🥂 Bebidas",items:[
+  {n:"Garrafa térmica",e:"🥤",d:"Cores desejadas: <b>pink com branco</b> ou <b>verde com branco</b>.",u:TK+"ZS9mjUTMAo2dL-6TrLC/",img:""}]}
+];
+
+/* Memes: aparecem depois da categoria indicada em "after" */
+const MEMES = [
+ {after:"make",g:"rjd3dCtib84ak",e:"💄",t:"“mas você já tem um monte de maquiagem”",d:"ter maquiagem e ter ESSA maquiagem são coisas completamente diferentes"},
+ {after:"bolsas",g:"NYEAFHB94PZQI",e:"👜",t:"“outra bolsa??”",d:"não aceito esse tipo de pergunta no meu aniversário"},
+ {after:"sapatos",g:"5G98t8QjqBLK8",e:"👟",t:"eu tentando fazer “crocs é chique” acontecer",d:"vai acontecer sim. numeração 37/38, anota aí"},
+ {after:"tech",g:"N1FzAKCUfsZqM",e:"📱",t:"minha capinha atual pedindo aposentadoria",d:"ela já serviu muito. ajudem a coitada"},
+ {after:"doces",g:"qEeVz4TkXAkIU",e:"🍫",t:"“não sabia o que dar, então trouxe chocolate”",d:"amiga, você sabia exatamente o que estava fazendo"},
+ {after:"beleza",g:"BYO2Io5fRvGMmaO1Af",e:"👀💅",t:"“imagina, não precisa me dar nada...”",d:"eu, humildemente, disponibilizando um site inteiro com sugestões clicáveis"},
+ {after:"skin",g:"Kxcy5GLUENWvgZ45OJ",e:"🧮",t:"você calculando qual presente combina mais comigo",d:"dica: a resposta certa é “todos”"},
+ {after:"joias",g:"3oKIP8C9nC0L26OzWo",e:"💍🫦",t:"“é só um acessório”",d:"o acessório em questão: vai ser usado todos os dias e tratado como patrimônio histórico"},
+ {after:"casa",g:"xUA7b17osqXImEFJKM",e:"👛",t:"acertar meu presente? what, like it's hard?",d:"tem link, tem foto e tem até sorteio. confio no seu potencial"},
+ {after:"bebidas",g:"fpxV0RksqTp2Jd2eKR",e:"🛍️🛒💨",t:"POV: você abriu a wishlist “só para dar uma olhadinha”",d:"e agora está considerando comprar três presentes porque todos são perfeitos"}
+];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const gif = id => `https://media.giphy.com/media/${id}/giphy.gif`;
+const attr = s => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {
+ get(k,f){try{return JSON.parse(localStorage.getItem(k)) ?? f}catch{return f}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+const favs = new Set(store.get("wl-favs",[])), given = new Set(store.get("wl-given",[]));
+const all = DATA.flatMap(c => c.items);
+
+const card = p => `<article class="item" data-name="${attr(p.n)}">
+ <button class="fav" aria-label="Favoritar ${attr(p.n)}"></button>
+ <div class="media"><span>${p.e}</span>${p.img ? `<img src="${attr(p.img)}" alt="${attr(p.n)}" loading="lazy" referrerpolicy="no-referrer">` : ""}</div>
+ <div class="body"><h3>${p.n}</h3><p>${p.d}</p><div class="links">
+ ${p.u ? `<a class="link" href="${attr(p.u)}" target="_blank" rel="noopener">${p.u.startsWith(TK) ? "ver inspiração" : "ver produto"} ↗</a>` : `<span class="link free">${p.free}</span>`}
+ <button class="give"></button></div></div></article>`;
+const meme = m => `<div class="meme"><div class="media">${m.e}<img src="${gif(m.g)}" alt="GIF de meme" loading="lazy" referrerpolicy="no-referrer"></div><div><strong>${m.t}</strong><p>${m.d}</p></div></div>`;
+
+$("#nav").innerHTML = DATA.map(c => `<a href="#${c.id}">${c.nav}</a>`).join("");
+$("#catalog").innerHTML = DATA.map(c => `<section class="category" id="${c.id}"><h2>${c.title}</h2><div class="grid">${c.items.map(card).join("")}</div></section>` + MEMES.filter(m => m.after === c.id).map(meme).join("")).join("");
+$("#marquee").textContent = "🎀 presente perfeito ✦ 💅 zero pressão (mentira) ✦ 🪩 modo diva ativado ✦ 🎂 aniversário não é um dia, é uma temporada ✦ ".repeat(4);
+$$("[data-gif]").forEach(i => {i.referrerPolicy = "no-referrer"; i.src = gif(i.dataset.gif)});
+/* Se uma imagem falhar, ela some e fica o emoji */
+$$(".media img").forEach(i => {
+ i.addEventListener("error", () => i.remove());
+ if (i.complete && i.src && !i.naturalWidth && i.loading !== "lazy") i.remove();
+});
+
+function paint(){
+ $$(".item").forEach(c => {
+  const f = favs.has(c.dataset.name), g = given.has(c.dataset.name);
+  c.querySelector(".fav").textContent = f ? "♥" : "♡";
+  c.querySelector(".fav").setAttribute("aria-pressed", f);
+  c.classList.toggle("given", g);
+  c.querySelector(".give").textContent = g ? "✓ você vai dar este" : "vou dar este 🤫";
+ });
+ $("#favCount").textContent = favs.size;
+}
+function filter(){
+ const q = norm($("#search").value.trim()), only = $("#favOnly").getAttribute("aria-pressed") === "true";
+ let total = 0;
+ $$(".category").forEach(s => {
+  let n = 0;
+  s.querySelectorAll(".item").forEach(c => {
+   const ok = norm(s.querySelector("h2").textContent + " " + c.querySelector(".body").textContent).includes(q) && (!only || favs.has(c.dataset.name));
+   c.hidden = !ok; if (ok) n++;
+  });
+  s.hidden = !n; total += n;
+ });
+ $$(".meme").forEach(m => m.hidden = !!q || only);
+ $("#empty").hidden = total > 0;
+}
+$("#search").addEventListener("input", filter);
+$("#favOnly").onclick = e => {
+ const b = e.currentTarget;
+ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); filter();
+};
+$("#catalog").addEventListener("click", e => {
+ const c = e.target.closest(".item"); if (!c) return;
+ const n = c.dataset.name;
+ if (e.target.closest(".fav")) {
+  favs.has(n) ? favs.delete(n) : favs.add(n);
+  store.set("wl-favs",[...favs]); paint(); filter();
+ }
+ if (e.target.closest(".give")) {
+  if (given.has(n)) given.delete(n);
+  else {
+   given.add(n); confetti();
+   if (confirm("Avisar as amigas no WhatsApp para ninguém repetir? (não manda para a aniversariante! 🤫)"))
+    window.open("https://wa.me/?text=" + encodeURIComponent(`🤫 Operação presente perfeito: eu vou dar "${n}"! Escolham outro 💗`), "_blank", "noopener");
+  }
+  store.set("wl-given",[...given]); paint();
+ }
+});
+
+/* Cartões 3D */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !calm) $$(".item").forEach(c => {
+ c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+  c.style.setProperty("--x", x*100+"%"); c.style.setProperty("--y", y*100+"%");
+  c.style.transform = `perspective(800px) rotateX(${(.5-y)*9}deg) rotateY(${(x-.5)*9}deg) translateY(-5px)`;
+ });
+ c.addEventListener("pointerleave", () => c.style.transform = "");
+});
+
+/* Modo balada */
+function setTheme(t){document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀️" : "🪩"; store.set("wl-theme",t)}
+setTheme(store.get("wl-theme","light"));
+$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* Roleta */
+let chosen, timer;
+function spin(){
+ clearInterval(timer);
+ const free = all.filter(p => !given.has(p.n)), pool = free.length ? free : all;
+ let k = 0; $("#rGo").disabled = true;
+ const step = () => {
+  chosen = pool[Math.floor(Math.random()*pool.length)];
+  $("#rEmoji").textContent = chosen.e; $("#rName").textContent = chosen.n;
+  if (++k >= (calm ? 1 : 20)) {clearInterval(timer); $("#rGo").disabled = false; confetti()}
+ };
+ timer = setInterval(step, 85);
+}
+$("[data-roulette]").onclick = () => {$("#roulette").showModal(); spin()};
+$("#rAgain").onclick = spin;
+$("#rClose").onclick = () => $("#roulette").close();
+$("#roulette").addEventListener("close", () => clearInterval(timer));
+$("#rGo").onclick = () => {
+ $("#roulette").close(); $("#search").value = ""; $("#favOnly").setAttribute("aria-pressed","false"); filter();
+ $$(".item").find(c => c.dataset.name === chosen.n).scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});
+};
+
+/* Confete */
+const cv = $("#confetti"), cx = cv.getContext("2d"); let bits = [], running = false;
+function confetti(){
+ if (calm) return;
+ cv.width = innerWidth; cv.height = innerHeight;
+ for (let i=0;i<130;i++) bits.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*19,vy:-Math.random()*17-4,s:Math.random()*8+5,r:Math.random()*6,c:["#ff4f9f","#ffb3d4","#b277ff","#ffd166","#fff"][i%5]});
+ if (!running) {running = true; requestAnimationFrame(draw)}
+}
+function draw(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ bits.forEach(b => {
+  b.x += b.vx; b.y += b.vy; b.vy += .38; b.vx *= .99; b.r += .14;
+  cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); cx.restore();
+ });
+ bits = bits.filter(b => b.y < cv.height+20);
+ if (bits.length) requestAnimationFrame(draw); else running = false;
+}
+$("#party").onclick = confetti;
+
+/* Progresso e categoria ativa */
+addEventListener("scroll", () => {
+ const h = document.documentElement.scrollHeight-innerHeight;
+ $("#progress").style.transform = `scaleX(${h > 0 ? scrollY/h : 0})`;
+},{passive:true});
+const spy = new IntersectionObserver(es => es.forEach(e => {
+ if (e.isIntersecting) $$("#nav a").forEach(a => a.classList.toggle("on", a.hash === "#"+e.target.id));
+}),{rootMargin:"-25% 0px -65%"});
+$$(".category").forEach(s => spy.observe(s));
+
+/* Contagem regressiva */
+const target = new Date(BIRTHDAY).getTime();
+if (BIRTHDAY && !isNaN(target)) {
+ const box = $("#count"); box.hidden = false;
+ const tick = () => {
+  const s = Math.max(0,Math.floor((target-Date.now())/1000));
+  box.innerHTML = s ? [[Math.floor(s/86400),"dias"],[Math.floor(s/3600)%24,"horas"],[Math.floor(s/60)%60,"min"],[s%60,"seg"]].map(([n,l]) => `<div><b>${n}</b>${l}</div>`).join("") : "<div><b>🎂</b>chegou o dia!</div>";
+ };
+ tick(); setInterval(tick,1000);
+}
+paint();
+</script>
+</body>
+</html>
