@@ -268,7 +268,7 @@ const store = {
  get(k,f){try{return JSON.parse(localStorage.getItem(k)) ?? f}catch{return f}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 };
-const favs = new Set(store.get("wl-favs",[])), given = new Set(store.get("wl-given",[]));
+const favs = new Set(store.get("wl-favs",[])), given = new Set([...store.get("wl-given",[]), "Iluminador em pó", "Necessaire"]);
 const all = DATA.flatMap(c => c.items);
 
 const card = p => `<article class="item" data-name="${attr(p.n)}">
@@ -295,7 +295,7 @@ function paint(){
   c.querySelector(".fav").textContent = f ? "♥" : "♡";
   c.querySelector(".fav").setAttribute("aria-pressed", f);
   c.classList.toggle("given", g);
-  c.querySelector(".give").textContent = g ? "✓ você vai dar este" : "vou dar este 🤫";
+  c.querySelector(".give").textContent = g ? "✓ já comprado" : "vou dar este 🤫";
  });
  $("#favCount").textContent = favs.size;
 }
